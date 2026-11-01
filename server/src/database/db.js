@@ -176,7 +176,7 @@ const initDbSchema = async () => {
         cicilan_2_rp NUMERIC DEFAULT 0,
         total_terbayar NUMERIC NOT NULL DEFAULT 0,
         harga_sewa_periode NUMERIC NOT NULL,
-        metode_pembayaran TEXT DEFAULT 'Transfer Bank',
+        metode_pembayaran TEXT DEFAULT 'Tunai Langsung (Cash)',
         catatan TEXT,
         UNIQUE(kode_kontrakan, periode_bulan_tahun),
         FOREIGN KEY (kode_kontrakan) REFERENCES tbl_kontrakan(kode_kontrakan) ON DELETE CASCADE,
@@ -191,7 +191,7 @@ const initDbSchema = async () => {
         id_transaksi INT NOT NULL,
         nominal_bayar NUMERIC NOT NULL,
         tanggal_bayar DATE NOT NULL DEFAULT CURRENT_DATE,
-        metode_pembayaran TEXT NOT NULL DEFAULT 'Transfer Bank',
+        metode_pembayaran TEXT NOT NULL DEFAULT 'Tunai Langsung (Cash)',
         catatan TEXT,
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
         FOREIGN KEY (id_transaksi) REFERENCES tbl_transaksi_pembayaran(id_transaksi) ON DELETE CASCADE
@@ -200,8 +200,8 @@ const initDbSchema = async () => {
 
     // Pastikan kolom metode_pembayaran tersedia pada tabel yang sudah ada sebelumnya
     try {
-      await db.runAsync(`ALTER TABLE tbl_transaksi_pembayaran ADD COLUMN IF NOT EXISTS metode_pembayaran TEXT DEFAULT 'Transfer Bank'`);
-      await db.runAsync(`ALTER TABLE tbl_riwayat_pembayaran ADD COLUMN IF NOT EXISTS metode_pembayaran TEXT DEFAULT 'Transfer Bank'`);
+      await db.runAsync(`ALTER TABLE tbl_transaksi_pembayaran ADD COLUMN IF NOT EXISTS metode_pembayaran TEXT DEFAULT 'Tunai Langsung (Cash)'`);
+      await db.runAsync(`ALTER TABLE tbl_riwayat_pembayaran ADD COLUMN IF NOT EXISTS metode_pembayaran TEXT DEFAULT 'Tunai Langsung (Cash)'`);
     } catch (colErr) {
       // Abaikan jika kolom sudah ada
     }
@@ -221,7 +221,21 @@ const initDbSchema = async () => {
       console.warn('Migrasi riwayat pembayaran:', migErr.message);
     }
 
-    // VIEW BARU: Mendukung status Kosong, Terisi, serta integrasi pemeliharaan Sedang Dikerjakan untuk proteksi EWS Vacancy Loss
+    // TABEL RELASI PENYEWA KE UNIT (1 Penyewa dapat menyewa lebih dari 1 unit kontrakan)
+    await db.runAsync(`
+      CREATE TABLE IF NOT EXISTS tbl_penyewa_unit (
+        id_penyewa_unit SERIAL PRIMARY KEY,
+        id_penyewa TEXT NOT NULL REFERENCES tbl_penyewa(id_penyewa) ON DELETE CASCADE,
+        kode_kontrakan TEXT NOT NULL REFERENCES tbl_kontrakan(kode_kontrakan) ON DELETE CASCADE,
+        tgl_mulai_sewa DATE,
+        tgl_selesai_sewa DATE,
+        status_sewa TEXT DEFAULT 'Aktif',
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        UNIQUE(id_penyewa, kode_kontrakan)
+      )
+    `);
+
+    // VIEW BARU: Mendukung 1 penyewa sewa banyak unit, status Kosong, Terisi, serta proteksi EWS Vacancy Loss
     await db.runAsync(`DROP VIEW IF EXISTS v_status_unit_terkini CASCADE`);
     await db.runAsync(`
       CREATE VIEW v_status_unit_terkini AS
@@ -229,6 +243,32 @@ const initDbSchema = async () => {
         SELECT DISTINCT kode_kontrakan 
         FROM tbl_pengeluaran_maintenance 
         WHERE status_pengerjaan = 'Sedang Dikerjakan' AND kode_kontrakan IS NOT NULL
+      ),
+      penyewa_unit_aktif AS (
+        SELECT 
+          pu.kode_kontrakan,
+          pu.id_penyewa,
+          p.nama_penyewa,
+          COALESCE(pu.tgl_mulai_sewa, p.tgl_mulai_sewa) as tgl_mulai_sewa,
+          COALESCE(pu.tgl_selesai_sewa, p.tgl_selesai_sewa) as tgl_selesai_sewa
+        FROM tbl_penyewa_unit pu
+        JOIN tbl_penyewa p ON pu.id_penyewa = p.id_penyewa
+        WHERE pu.status_sewa = 'Aktif'
+          AND (pu.tgl_selesai_sewa IS NULL OR pu.tgl_selesai_sewa >= CURRENT_DATE)
+          AND (p.tgl_keluar_aktual IS NULL OR p.tgl_keluar_aktual > CURRENT_DATE)
+        UNION
+        SELECT 
+          p.kode_kontrakan,
+          p.id_penyewa,
+          p.nama_penyewa,
+          p.tgl_mulai_sewa,
+          p.tgl_selesai_sewa
+        FROM tbl_penyewa p
+        WHERE p.status_sewa = 'Aktif'
+          AND p.kode_kontrakan IS NOT NULL
+          AND (p.tgl_keluar_aktual IS NULL OR p.tgl_keluar_aktual > CURRENT_DATE)
+          AND (p.tgl_selesai_sewa IS NULL OR p.tgl_selesai_sewa >= CURRENT_DATE)
+          AND NOT EXISTS (SELECT 1 FROM tbl_penyewa_unit pu2 WHERE pu2.kode_kontrakan = p.kode_kontrakan)
       )
       SELECT 
           k.kode_kontrakan,
@@ -260,9 +300,7 @@ const initDbSchema = async () => {
           CASE WHEN m.kode_kontrakan IS NOT NULL THEN TRUE ELSE FALSE END AS is_sedang_diperbaiki
       FROM tbl_kontrakan k
       LEFT JOIN maintenance_aktif m ON k.kode_kontrakan = m.kode_kontrakan
-      LEFT JOIN tbl_penyewa p ON k.kode_kontrakan = p.kode_kontrakan 
-          AND p.status_sewa = 'Aktif'
-          AND (p.tgl_keluar_aktual IS NULL OR p.tgl_keluar_aktual > CURRENT_DATE)
+      LEFT JOIN penyewa_unit_aktif p ON k.kode_kontrakan = p.kode_kontrakan
     `);
 
     await queryWithRetry(`
@@ -271,6 +309,8 @@ const initDbSchema = async () => {
       SELECT setval('tbl_pengeluaran_maintenance_id_pengeluaran_seq', GREATEST(COALESCE((SELECT MAX(id_pengeluaran) FROM tbl_pengeluaran_maintenance), 1), 1));
       CREATE SEQUENCE IF NOT EXISTS tbl_riwayat_pembayaran_id_pembayaran_seq;
       SELECT setval('tbl_riwayat_pembayaran_id_pembayaran_seq', GREATEST(COALESCE((SELECT MAX(id_pembayaran) FROM tbl_riwayat_pembayaran), 1), 1));
+      CREATE SEQUENCE IF NOT EXISTS tbl_penyewa_unit_id_penyewa_unit_seq;
+      SELECT setval('tbl_penyewa_unit_id_penyewa_unit_seq', GREATEST(COALESCE((SELECT MAX(id_penyewa_unit) FROM tbl_penyewa_unit), 1), 1));
     `);
 
     console.log('✅ Skema tabel database PostgreSQL Supabase siap dan lengkap.');
