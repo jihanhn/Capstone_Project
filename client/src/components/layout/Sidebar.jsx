@@ -10,6 +10,7 @@ import {
   X,
   LogOut
 } from 'lucide-react';
+import BrandIcon from '../BrandIcon';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -27,6 +28,7 @@ export default function Sidebar({
   sidebarOpen,
   setSidebarOpen,
   namaUsaha,
+  brandProfil,
   currentUser,
   userInitial,
   avatarGradient,
@@ -53,8 +55,12 @@ export default function Sidebar({
           {/* Header Brand */}
           <div className="p-5 flex items-center justify-between border-b border-emerald-900/40">
             <div className="flex items-center space-x-3">
-              <div className="p-2.5 bg-white rounded-xl shadow-md flex items-center justify-center">
-                <Building2 className="w-5 h-5 text-emerald-800" />
+              <div className="w-10 h-10 p-1.5 bg-white rounded-xl shadow-md flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <BrandIcon
+                  profil={brandProfil}
+                  iconClassName="w-5 h-5 text-emerald-800"
+                  imgClassName="w-full h-full object-contain rounded-lg"
+                />
               </div>
               <div className="overflow-hidden">
                 <h1 className="text-sm font-extrabold tracking-tight text-white leading-tight truncate">

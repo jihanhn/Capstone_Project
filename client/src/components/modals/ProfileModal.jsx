@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, User, Mail, Phone, Shield, Lock, CheckCircle2, AlertCircle, Save, Camera } from 'lucide-react';
+import ModalPortal from '../common/ModalPortal';
 
 const AVATAR_COLORS = [
   { id: 'emerald', bg: 'from-emerald-600 to-teal-500', name: 'Emerald' },
@@ -96,6 +97,7 @@ export default function ProfileModal({ isOpen, onClose, currentUser, onSave }) {
   const initial = formData.nama ? formData.nama.charAt(0).toUpperCase() : 'A';
 
   return (
+    <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
         className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200"
@@ -340,5 +342,6 @@ export default function ProfileModal({ isOpen, onClose, currentUser, onSave }) {
         </form>
       </div>
     </div>
+    </ModalPortal>
   );
 }

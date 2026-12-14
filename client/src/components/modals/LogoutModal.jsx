@@ -1,10 +1,12 @@
 import React from 'react';
 import { LogOut, AlertTriangle, X } from 'lucide-react';
+import ModalPortal from '../common/ModalPortal';
 
 export default function LogoutModal({ isOpen, onClose, onConfirm }) {
   if (!isOpen) return null;
 
   return (
+    <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
         className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
@@ -39,5 +41,6 @@ export default function LogoutModal({ isOpen, onClose, onConfirm }) {
         </div>
       </div>
     </div>
+    </ModalPortal>
   );
 }

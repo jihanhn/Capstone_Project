@@ -1,6 +1,6 @@
 /**
  * Risk Engine & Financial Calculation Service
- * Berdasarkan spesifikasi DESIGN.md Bagian 2
+ * 
  */
 
 function getDueDayFromTglMulai(tglMulaiSewa, fallback = 5) {

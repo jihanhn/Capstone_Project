@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, MessageSquare, AlertTriangle, ShieldAlert, FileText, CheckCircle2 } from 'lucide-react';
 import { formatRupiah, generateWhatsAppLink } from '../../utils/formatters';
 import { showToast } from '../../utils/toast';
+import ModalPortal from '../common/ModalPortal';
 
 export default function MitigasiModal({ warning, onClose }) {
   if (!warning) return null;
@@ -69,6 +70,7 @@ Pengelola Kontrakan Buti`;
   );
 
   return (
+    <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
@@ -244,5 +246,6 @@ Pengelola Kontrakan Buti`;
         </div>
       </div>
     </div>
+    </ModalPortal>
   );
 }

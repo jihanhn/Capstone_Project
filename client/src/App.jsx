@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { supabase } from './utils/supabaseClient';
 import { formatRupiah } from './utils/formatters';
 import { showToast } from './utils/toast';
@@ -22,6 +22,7 @@ import ProfileModal from './components/modals/ProfileModal';
 import PanduanModal from './components/modals/PanduanModal';
 import LogoutModal from './components/modals/LogoutModal';
 import ToastContainer from './components/common/ToastContainer';
+import { getStoredProfil, updateDocumentFavicon } from './components/BrandIcon';
 
 const DEFAULT_USER = {
   id: 'USR-001',
@@ -43,10 +44,30 @@ const AVATAR_GRADIENTS = {
   slate: 'from-slate-700 to-slate-900',
 };
 
+const INACTIVITY_MINUTES = 10;
+const INACTIVITY_TIMEOUT_MS = INACTIVITY_MINUTES * 60 * 1000; // 10 menit
+const ACTIVITY_STORAGE_KEY = 'kb_last_activity';
+const ACTIVITY_WRITE_THROTTLE_MS = 15 * 1000;
+const ACTIVE_TAB_STORAGE_KEY = 'kb_active_tab';
+const PENGATURAN_TAB_STORAGE_KEY = 'kb_pengaturan_tab';
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      return sessionStorage.getItem(ACTIVE_TAB_STORAGE_KEY) || 'dashboard';
+    } catch {
+      return 'dashboard';
+    }
+  });
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [pengaturanTab, setPengaturanTab] = useState('profil');
+  const [pengaturanTab, setPengaturanTab] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem(PENGATURAN_TAB_STORAGE_KEY);
+      return saved && saved !== 'pengguna' ? saved : 'profil';
+    } catch {
+      return 'profil';
+    }
+  });
   
   // Real-time Date & Clock State
   const [currentDateTime, setCurrentDateTime] = useState(new Date());
@@ -71,11 +92,10 @@ export default function App() {
     second: '2-digit'
   });
 
-  // Auth & User State
-  const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    const saved = localStorage.getItem('kb_auth_logged_in');
-    return saved !== null ? saved === 'true' : true;
-  });
+  // Auth & User State (pertahankan sesi saat refresh; keluar otomatis jika idle 10 menit)
+  const [sessionNotice, setSessionNotice] = useState('');
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [authChecking, setAuthChecking] = useState(true);
 
   const [session, setSession] = useState(null);
   const [currentUser, setCurrentUser] = useState(() => {
@@ -87,8 +107,9 @@ export default function App() {
     }
   });
 
-  // Profil Usaha
-  const [namaUsaha, setNamaUsaha] = useState('Kontrakan Buti');
+  // Profil Usaha & Ikon Sistem
+  const [brandProfil, setBrandProfil] = useState(() => getStoredProfil());
+  const namaUsaha = brandProfil.nama || 'Kontrakan Buti';
 
   // Modal States
   const [showProfileModal, setShowProfileModal] = useState(false);
@@ -114,23 +135,32 @@ export default function App() {
   const searchRef = useRef(null);
   const profileRef = useRef(null);
 
-  // Load Nama Usaha dari localStorage
+  // Load Profil Usaha & Sinkronisasi Ikon Sistem
   useEffect(() => {
-    try {
-      const savedProfil = localStorage.getItem('kb_profil');
-      if (savedProfil) {
-        const p = JSON.parse(savedProfil);
-        if (p.nama) setNamaUsaha(p.nama);
-      }
-    } catch (e) {
-      console.warn('Gagal membaca profil:', e);
-    }
+    const initialProfil = getStoredProfil();
+    setBrandProfil(initialProfil);
+    updateDocumentFavicon(initialProfil);
 
     const handleProfilUpdated = (e) => {
-      if (e.detail?.nama) setNamaUsaha(e.detail.nama);
+      const updated = e.detail ? { ...getStoredProfil(), ...e.detail } : getStoredProfil();
+      setBrandProfil(updated);
+      updateDocumentFavicon(updated);
     };
+
+    const handleStorageChange = (e) => {
+      if (e.key === 'kb_profil') {
+        const synced = getStoredProfil();
+        setBrandProfil(synced);
+        updateDocumentFavicon(synced);
+      }
+    };
+
     window.addEventListener('kb_profil_updated', handleProfilUpdated);
-    return () => window.removeEventListener('kb_profil_updated', handleProfilUpdated);
+    window.addEventListener('storage', handleStorageChange);
+    return () => {
+      window.removeEventListener('kb_profil_updated', handleProfilUpdated);
+      window.removeEventListener('storage', handleStorageChange);
+    };
   }, []);
 
   // Click Outside Listener
@@ -271,28 +301,226 @@ export default function App() {
     setShowMobileSearch(false);
   };
 
-  const handleConfirmLogout = async () => {
+  const performLogout = useCallback(async (reason = 'manual') => {
     setShowLogoutModal(false);
     setShowProfileMenu(false);
+    setShowProfileModal(false);
+    setShowPanduanModal(false);
     localStorage.setItem('kb_auth_logged_in', 'false');
+    localStorage.removeItem(ACTIVITY_STORAGE_KEY);
+    try {
+      sessionStorage.removeItem(ACTIVE_TAB_STORAGE_KEY);
+      sessionStorage.removeItem(PENGATURAN_TAB_STORAGE_KEY);
+    } catch {}
     setIsLoggedIn(false);
     setSession(null);
+
+    if (reason === 'inactivity') {
+      setSessionNotice(`Sesi Anda telah berakhir otomatis karena tidak ada aktivitas selama ${INACTIVITY_MINUTES} menit. Silakan masuk kembali.`);
+    } else {
+      setSessionNotice('');
+    }
+
     try {
       await supabase.auth.signOut();
     } catch (e) {
       console.warn('Signout supabase:', e);
     }
+  }, []);
+
+  const handleConfirmLogout = async () => {
+    await performLogout('manual');
   };
 
   const handleLoginSuccess = (newSession, userMetadata) => {
     setSession(newSession);
     setIsLoggedIn(true);
+    setAuthChecking(false);
+    setSessionNotice('');
     localStorage.setItem('kb_auth_logged_in', 'true');
+    localStorage.setItem(ACTIVITY_STORAGE_KEY, String(Date.now()));
     if (userMetadata) {
       handleSaveCurrentUser({ ...currentUser, ...userMetadata });
     }
     setActiveTab('dashboard');
+    setPengaturanTab('profil');
   };
+
+  // Simpan tab aktif di sessionStorage agar tetap pada halaman yang sama saat refresh
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(ACTIVE_TAB_STORAGE_KEY, activeTab);
+    } catch {}
+  }, [activeTab]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(PENGATURAN_TAB_STORAGE_KEY, pengaturanTab);
+    } catch {}
+  }, [pengaturanTab]);
+
+  // Pulihkan sesi saat page di-refresh (kecuali jika sudah melewati batas inaktivitas)
+  useEffect(() => {
+    let isMounted = true;
+
+    const restoreSession = async () => {
+      try {
+        const { data } = await supabase.auth.getSession();
+        if (!isMounted) return;
+
+        const existingSession = data?.session;
+        if (existingSession) {
+          const rawActivity = localStorage.getItem(ACTIVITY_STORAGE_KEY);
+          const lastActivity = rawActivity ? Number(rawActivity) : NaN;
+          const isIdleExpired =
+            !Number.isNaN(lastActivity) &&
+            lastActivity > 0 &&
+            Date.now() - lastActivity >= INACTIVITY_TIMEOUT_MS;
+
+          if (isIdleExpired) {
+            await performLogout('inactivity');
+          } else {
+            localStorage.setItem('kb_auth_logged_in', 'true');
+            localStorage.setItem(ACTIVITY_STORAGE_KEY, String(Date.now()));
+            setSession(existingSession);
+            setIsLoggedIn(true);
+          }
+        } else {
+          localStorage.setItem('kb_auth_logged_in', 'false');
+          localStorage.removeItem(ACTIVITY_STORAGE_KEY);
+          setIsLoggedIn(false);
+          setSession(null);
+        }
+      } catch (e) {
+        console.warn('Gagal memulihkan sesi:', e);
+      } finally {
+        if (isMounted) setAuthChecking(false);
+      }
+    };
+
+    restoreSession();
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!isMounted) return;
+      if (event === 'SIGNED_OUT' || !nextSession) {
+        setIsLoggedIn(false);
+        setSession(null);
+      } else if (event === 'TOKEN_REFRESHED') {
+        setSession(nextSession);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+      authListener?.subscription?.unsubscribe();
+    };
+  }, [performLogout]);
+
+  // Auto-logout jika tidak ada aktivitas selama 10 menit (klik, scroll, keyboard, sentuhan, dll)
+  useEffect(() => {
+    if (!isLoggedIn) return;
+
+    const getStoredActivity = () => {
+      const raw = localStorage.getItem(ACTIVITY_STORAGE_KEY);
+      const parsed = raw ? Number(raw) : NaN;
+      return Number.isNaN(parsed) ? 0 : parsed;
+    };
+
+    const now = Date.now();
+    const initialStored = getStoredActivity();
+    if (initialStored > 0 && now - initialStored >= INACTIVITY_TIMEOUT_MS) {
+      performLogout('inactivity');
+      return;
+    }
+
+    if (!initialStored) {
+      localStorage.setItem(ACTIVITY_STORAGE_KEY, String(now));
+    }
+
+    let lastActivity = initialStored || now;
+    let lastPersisted = initialStored || now;
+    let timeoutId = null;
+
+    const scheduleTimeout = (referenceTime) => {
+      if (timeoutId) clearTimeout(timeoutId);
+      const remaining = Math.max(0, INACTIVITY_TIMEOUT_MS - (Date.now() - referenceTime));
+      timeoutId = setTimeout(() => {
+        const latest = Math.max(lastActivity, getStoredActivity());
+        if (Date.now() - latest >= INACTIVITY_TIMEOUT_MS) {
+          performLogout('inactivity');
+        } else {
+          lastActivity = latest;
+          scheduleTimeout(latest);
+        }
+      }, remaining);
+    };
+
+    const recordActivity = () => {
+      const current = Date.now();
+      lastActivity = current;
+      if (current - lastPersisted >= ACTIVITY_WRITE_THROTTLE_MS) {
+        localStorage.setItem(ACTIVITY_STORAGE_KEY, String(current));
+        lastPersisted = current;
+      }
+      scheduleTimeout(current);
+    };
+
+    const persistBeforeLeave = () => {
+      localStorage.setItem(ACTIVITY_STORAGE_KEY, String(lastActivity));
+    };
+
+    const checkInactivity = () => {
+      const latest = Math.max(lastActivity, getStoredActivity());
+      if (Date.now() - latest >= INACTIVITY_TIMEOUT_MS) {
+        performLogout('inactivity');
+      } else {
+        lastActivity = latest;
+        scheduleTimeout(latest);
+      }
+    };
+
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        checkInactivity();
+      }
+    };
+
+    const handleStorageSync = (e) => {
+      if (e.key === 'kb_auth_logged_in' && e.newValue === 'false') {
+        performLogout('manual');
+      } else if (e.key === ACTIVITY_STORAGE_KEY && e.newValue) {
+        const synced = Number(e.newValue);
+        if (!Number.isNaN(synced) && synced > lastActivity) {
+          lastActivity = synced;
+          lastPersisted = synced;
+          scheduleTimeout(synced);
+        }
+      }
+    };
+
+    scheduleTimeout(lastActivity);
+
+    const activityEvents = ['mousedown', 'mousemove', 'keydown', 'wheel', 'touchstart', 'touchmove', 'click'];
+    activityEvents.forEach((evt) => window.addEventListener(evt, recordActivity, { passive: true }));
+    // scroll tidak bubble di DOM, gunakan capture: true agar scroll di <main>, tabel, atau modal terdeteksi
+    document.addEventListener('scroll', recordActivity, { passive: true, capture: true });
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    window.addEventListener('focus', checkInactivity);
+    window.addEventListener('storage', handleStorageSync);
+    window.addEventListener('pagehide', persistBeforeLeave);
+    const intervalId = setInterval(checkInactivity, 15 * 1000);
+
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      clearInterval(intervalId);
+      activityEvents.forEach((evt) => window.removeEventListener(evt, recordActivity));
+      document.removeEventListener('scroll', recordActivity, { capture: true });
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+      window.removeEventListener('focus', checkInactivity);
+      window.removeEventListener('storage', handleStorageSync);
+      window.removeEventListener('pagehide', persistBeforeLeave);
+    };
+  }, [isLoggedIn, performLogout]);
 
   const navigateToPengaturan = (subTab) => {
     setPengaturanTab(subTab);
@@ -328,15 +556,22 @@ export default function App() {
         return <PengaturanView 
                   initialTab={pengaturanTab}
                   onTabChange={(tab) => setPengaturanTab(tab)}
-                  currentUser={currentUser}
-                  onUserUpdate={handleSaveCurrentUser}
                />;
       default: return <DashboardView />;
     }
   };
 
+  if (authChecking) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-600 font-sans antialiased">
+        <div className="w-9 h-9 border-4 border-emerald-200 border-t-emerald-700 rounded-full animate-spin mb-3" />
+        <p className="text-xs font-semibold text-slate-500">Memeriksa sesi sistem...</p>
+      </div>
+    );
+  }
+
   if (!isLoggedIn) {
-    return <LoginView onLoginSuccess={handleLoginSuccess} />;
+    return <LoginView onLoginSuccess={handleLoginSuccess} sessionNotice={sessionNotice} brandProfil={brandProfil} />;
   }
 
   const userInitial = currentUser.nama ? currentUser.nama.charAt(0).toUpperCase() : 'A';
@@ -351,6 +586,7 @@ export default function App() {
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         namaUsaha={namaUsaha}
+        brandProfil={brandProfil}
         currentUser={currentUser}
         userInitial={userInitial}
         avatarGradient={avatarGradient}

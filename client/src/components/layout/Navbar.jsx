@@ -7,7 +7,6 @@ import {
   Calendar,
   ChevronDown,
   User as UserIcon,
-  Users,
   Settings,
   HelpCircle,
   LogOut
@@ -190,14 +189,6 @@ export default function Navbar({
               >
                 <UserIcon className="w-4 h-4 text-slate-400" />
                 <span>Profil Pengguna</span>
-              </button>
-
-              <button 
-                onClick={() => navigateToPengaturan('pengguna')}
-                className="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 flex items-center space-x-2.5 transition"
-              >
-                <Users className="w-4 h-4 text-slate-400" />
-                <span>Manajemen Pengguna</span>
               </button>
 
               <button 

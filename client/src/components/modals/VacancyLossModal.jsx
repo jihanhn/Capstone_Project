@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Copy, Check, AlertTriangle, TrendingDown, DollarSign, Megaphone, CheckCircle2, ShieldAlert, Sparkles, Phone } from 'lucide-react';
 import { formatRupiah } from '../../utils/formatters';
 import { showToast } from '../../utils/toast';
+import ModalPortal from '../common/ModalPortal';
 
 export default function VacancyLossModal({ unit, onClose }) {
   if (!unit) return null;
@@ -33,6 +34,7 @@ export default function VacancyLossModal({ unit, onClose }) {
   };
 
   return (
+    <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
         className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200"
@@ -189,5 +191,6 @@ export default function VacancyLossModal({ unit, onClose }) {
         </div>
       </div>
     </div>
+    </ModalPortal>
   );
 }

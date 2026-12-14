@@ -1,16 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Save,
   CheckCircle2,
   Upload,
-  Home,
-  Users,
-  UserPlus,
-  Shield,
-  Key,
   Trash2,
   Edit,
-  Lock,
   Wallet,
   CreditCard,
   Bell,
@@ -25,51 +19,21 @@ import {
   Phone,
   Mail,
   Building,
-  FileText
+  FileText,
+  RotateCcw
 } from 'lucide-react';
 import { formatRupiah } from '../utils/formatters';
 import { showToast } from '../utils/toast';
+import ModalPortal from '../components/common/ModalPortal';
+import BrandIcon, {
+  BRAND_ICON_OPTIONS,
+  DEFAULT_PROFIL,
+  getStoredProfil,
+  saveStoredProfil,
+  resizeImageToDataUrl
+} from '../components/BrandIcon';
 
 // Default Data untuk Inisialisasi LocalStorage
-const DEFAULT_USERS = [
-  {
-    id: 'USR-001',
-    nama: 'Admin Buti',
-    username: 'admin',
-    email: 'admin@kontrakan.com',
-    no_hp: '0812-3456-7890',
-    role: 'Super Admin',
-    jabatan: 'Pengelola Utama',
-    status: 'Aktif',
-    avatarColor: 'emerald',
-    lastActive: 'Hari ini, 10:15'
-  },
-  {
-    id: 'USR-002',
-    nama: 'Siti Nurhaliza',
-    username: 'siti_operasional',
-    email: 'siti@kontrakan.com',
-    no_hp: '0857-1122-3344',
-    role: 'Pengelola',
-    jabatan: 'Koordinator Lapangan',
-    status: 'Aktif',
-    avatarColor: 'blue',
-    lastActive: 'Kemarin, 16:30'
-  },
-  {
-    id: 'USR-003',
-    nama: 'Rian Ardianto',
-    username: 'rian_finance',
-    email: 'rian@kontrakan.com',
-    no_hp: '0819-9988-7766',
-    role: 'Staf Keuangan',
-    jabatan: 'Admin Keuangan & Kas',
-    status: 'Aktif',
-    avatarColor: 'indigo',
-    lastActive: '3 hari yang lalu'
-  }
-];
-
 const DEFAULT_KATEGORI_BIAYA = [
   { id: 'KAT-01', nama: 'Perbaikan Gedung/Fasilitas', plafon: 2500000, deskripsi: 'Pengecatan, atap bocor, pintu, dan sanitasi' },
   { id: 'KAT-02', nama: 'Listrik & Air Bersama', plafon: 750000, deskripsi: 'Pompa air sumur dan penerangan lorong bersama' },
@@ -96,15 +60,15 @@ Pembayaran dapat ditransfer ke:
 
 Konfirmasi pembayaran atau kendala sewa silakan hubungi WhatsApp kami. Terima kasih atas kerjasamanya! 🙏`;
 
-export default function PengaturanView({ initialTab = 'profil', onTabChange, currentUser, onUserUpdate }) {
-  const [activeTab, setActiveTab] = useState(initialTab);
+export default function PengaturanView({ initialTab = 'profil', onTabChange }) {
+  const [activeTab, setActiveTab] = useState(initialTab && initialTab !== 'pengguna' ? initialTab : 'profil');
   const [isSaving, setIsSaving] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [successMessage, setSuccessMessage] = useState('Pengaturan berhasil disimpan!');
 
   // Sync dengan prop initialTab jika berubah dari luar (misal dari menu Header)
   useEffect(() => {
-    if (initialTab) {
+    if (initialTab && initialTab !== 'pengguna') {
       setActiveTab(initialTab);
     }
   }, [initialTab]);
@@ -115,12 +79,15 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
   };
 
   // State Form Profil Usaha
-  const [profil, setProfil] = useState({
-    nama: 'Kontrakan Buti',
-    alamat: 'Jl. Contoh No. 123, Jakarta',
-    kontak: '0812-1234-5678',
-    email: 'kontrakanbuti@email.com'
+  const [profil, setProfil] = useState({ ...DEFAULT_PROFIL });
+  const [iconModalOpen, setIconModalOpen] = useState(false);
+  const [draftIcon, setDraftIcon] = useState({
+    iconType: DEFAULT_PROFIL.iconType,
+    iconName: DEFAULT_PROFIL.iconName,
+    iconImage: DEFAULT_PROFIL.iconImage
   });
+  const [iconUploadError, setIconUploadError] = useState('');
+  const iconFileInputRef = useRef(null);
 
   // State Toggles Pengaturan Sistem
   const [settings, setSettings] = useState({
@@ -129,23 +96,6 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
     notifPemeliharaan: true,
     laporanOtomatis: false,
     modeMaintenance: false
-  });
-
-  // State Manajemen Pengguna
-  const [usersList, setUsersList] = useState([]);
-  const [userModalOpen, setUserModalOpen] = useState(false);
-  const [isEditingUser, setIsEditingUser] = useState(false);
-  const [userFormData, setUserFormData] = useState({
-    id: '',
-    nama: '',
-    username: '',
-    email: '',
-    no_hp: '',
-    role: 'Pengelola',
-    jabatan: 'Staf Operasional',
-    status: 'Aktif',
-    password: '',
-    avatarColor: 'emerald'
   });
 
   // State Kategori Biaya
@@ -189,19 +139,10 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
   // Load data dari localStorage
   useEffect(() => {
     try {
-      const savedProfil = localStorage.getItem('kb_profil');
-      if (savedProfil) setProfil(JSON.parse(savedProfil));
+      setProfil(getStoredProfil());
 
       const savedSettings = localStorage.getItem('kb_settings');
       if (savedSettings) setSettings(JSON.parse(savedSettings));
-
-      const savedUsers = localStorage.getItem('kb_users_list');
-      if (savedUsers) {
-        setUsersList(JSON.parse(savedUsers));
-      } else {
-        setUsersList(DEFAULT_USERS);
-        localStorage.setItem('kb_users_list', JSON.stringify(DEFAULT_USERS));
-      }
 
       const savedKategori = localStorage.getItem('kb_kategori_biaya');
       if (savedKategori) {
@@ -241,83 +182,63 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
   const handleSaveProfil = () => {
     setIsSaving(true);
     setTimeout(() => {
-      localStorage.setItem('kb_profil', JSON.stringify(profil));
+      const saved = saveStoredProfil(profil);
+      setProfil(saved);
       localStorage.setItem('kb_settings', JSON.stringify(settings));
-      window.dispatchEvent(new CustomEvent('kb_profil_updated', { detail: profil }));
       setIsSaving(false);
       triggerToast('Profil usaha & pengaturan sistem berhasil disimpan!');
     }, 500);
   };
 
-  // User Handlers
-  const openAddUser = () => {
-    setIsEditingUser(false);
-    setUserFormData({
-      id: `USR-00${usersList.length + 1}`,
-      nama: '',
-      username: '',
-      email: '',
-      no_hp: '',
-      role: 'Pengelola',
-      jabatan: 'Koordinator Lapangan',
-      status: 'Aktif',
-      password: '',
-      avatarColor: 'emerald'
+  // Icon / Logo Handlers
+  const openIconModal = () => {
+    setDraftIcon({
+      iconType: profil.iconType || 'preset',
+      iconName: profil.iconName || 'Building2',
+      iconImage: profil.iconImage || ''
     });
-    setUserModalOpen(true);
+    setIconUploadError('');
+    setIconModalOpen(true);
   };
 
-  const openEditUser = (user) => {
-    setIsEditingUser(true);
-    setUserFormData({
-      ...user,
-      password: ''
-    });
-    setUserModalOpen(true);
-  };
-
-  const handleSaveUser = (e) => {
-    e.preventDefault();
-    let updated;
-    if (isEditingUser) {
-      updated = usersList.map(u => u.id === userFormData.id ? { ...userFormData, password: u.password } : u);
-      // Jika yang diedit adalah user yang sedang login
-      if (currentUser && currentUser.id === userFormData.id && onUserUpdate) {
-        onUserUpdate({ ...currentUser, ...userFormData });
-      }
-    } else {
-      updated = [...usersList, { ...userFormData, lastActive: 'Baru saja' }];
-    }
-    setUsersList(updated);
-    localStorage.setItem('kb_users_list', JSON.stringify(updated));
-    setUserModalOpen(false);
-    triggerToast(isEditingUser ? 'Data pengguna berhasil diperbarui!' : 'Pengguna baru berhasil ditambahkan!');
-  };
-
-  const handleDeleteUser = (id) => {
-    if (usersList.length <= 1) {
-      alert('Sistem harus memiliki minimal satu pengguna (Super Admin).');
-      return;
-    }
-    if (confirm('Yakin ingin menghapus akun pengguna ini?')) {
-      const updated = usersList.filter(u => u.id !== id);
-      setUsersList(updated);
-      localStorage.setItem('kb_users_list', JSON.stringify(updated));
-      triggerToast('Pengguna telah dihapus dari sistem.');
+  const handleIconFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    setIconUploadError('');
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageToDataUrl(file, 256);
+      setDraftIcon((prev) => ({
+        ...prev,
+        iconType: 'image',
+        iconImage: dataUrl
+      }));
+    } catch (err) {
+      setIconUploadError(err.message || 'Gagal memproses file gambar.');
+    } finally {
+      e.target.value = '';
     }
   };
 
-  const toggleUserStatus = (id) => {
-    const updated = usersList.map(u => {
-      if (u.id === id) {
-        const newStatus = u.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
-        return { ...u, status: newStatus };
-      }
-      return u;
+  const handleResetDefaultIcon = () => {
+    setIconUploadError('');
+    setDraftIcon({
+      iconType: 'preset',
+      iconName: 'Building2',
+      iconImage: ''
     });
-    setUsersList(updated);
-    localStorage.setItem('kb_users_list', JSON.stringify(updated));
-    triggerToast('Status akun pengguna berhasil diubah!');
+  };
+
+  const handleApplyIcon = () => {
+    const nextProfil = {
+      ...profil,
+      iconType: draftIcon.iconType,
+      iconName: draftIcon.iconName || 'Building2',
+      iconImage: draftIcon.iconType === 'image' ? draftIcon.iconImage : ''
+    };
+    const saved = saveStoredProfil(nextProfil);
+    setProfil(saved);
+    setIconModalOpen(false);
+    triggerToast('Ikon sistem berhasil diperbarui di seluruh aplikasi!');
   };
 
   // Kategori Biaya Handlers
@@ -423,7 +344,6 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
         settings: {
           profil,
           settings,
-          users: usersList,
           kategoriBiaya: kategoriList,
           metodePembayaran: metodeList,
           notifConfig
@@ -486,16 +406,12 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
     const data = window.__pendingRestoreData;
     if (confirm('Terapkan pemulihan data pengaturan dan konfigurasi dari file backup ini?')) {
       if (data.settings?.profil) {
-        localStorage.setItem('kb_profil', JSON.stringify(data.settings.profil));
-        setProfil(data.settings.profil);
+        const restoredProfil = saveStoredProfil(data.settings.profil);
+        setProfil(restoredProfil);
       }
       if (data.settings?.settings) {
         localStorage.setItem('kb_settings', JSON.stringify(data.settings.settings));
         setSettings(data.settings.settings);
-      }
-      if (data.settings?.users) {
-        localStorage.setItem('kb_users_list', JSON.stringify(data.settings.users));
-        setUsersList(data.settings.users);
       }
       if (data.settings?.kategoriBiaya) {
         localStorage.setItem('kb_kategori_biaya', JSON.stringify(data.settings.kategoriBiaya));
@@ -512,7 +428,6 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
 
   const tabs = [
     { id: 'profil', label: 'Profil Usaha', icon: Building },
-    { id: 'pengguna', label: 'Pengguna', icon: Users },
     { id: 'kategori', label: 'Kategori Biaya', icon: Wallet },
     { id: 'metode', label: 'Metode Pembayaran', icon: CreditCard },
     { id: 'notifikasi', label: 'Notifikasi & WA', icon: Bell },
@@ -548,7 +463,7 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
         <div>
           <h2 className="text-xl font-bold text-slate-800">Pengaturan Sistem</h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Kelola data master bisnis, akun pengguna pengelola, metode bayar, dan notifikasi BI
+            Kelola data master bisnis, metode bayar, dan notifikasi BI
           </p>
         </div>
 
@@ -636,17 +551,25 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
               <div className="pt-2">
                 <label className="block text-xs font-semibold text-slate-600 mb-1.5">Ikon / Logo Usaha</label>
                 <div className="flex items-center space-x-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
-                  <div className="w-12 h-12 bg-emerald-700 rounded-xl text-white flex items-center justify-center font-black shadow-sm">
-                    <Home className="w-6 h-6" />
+                  <div className="w-12 h-12 bg-white border border-slate-200 rounded-xl flex items-center justify-center shadow-sm overflow-hidden flex-shrink-0 p-1.5">
+                    <BrandIcon
+                      profil={profil}
+                      iconClassName="w-6 h-6 text-emerald-800"
+                      imgClassName="w-full h-full object-contain rounded-lg"
+                    />
                   </div>
-                  <div className="flex-1">
-                    <p className="text-xs font-bold text-slate-700">{profil.nama}</p>
-                    <p className="text-[11px] text-slate-400">Format PNG/JPG atau Ikon Sistem</p>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-bold text-slate-700 truncate">{profil.nama}</p>
+                    <p className="text-[11px] text-slate-400">
+                      {profil.iconType === 'image' && profil.iconImage
+                        ? 'Logo gambar kustom aktif'
+                        : `Ikon Sistem: ${BRAND_ICON_OPTIONS.find((opt) => opt.id === profil.iconName)?.label || 'Gedung Modern'}`}
+                    </p>
                   </div>
-                  <button 
+                  <button
                     type="button"
-                    onClick={() => alert('Logo sistem disesuaikan secara dinamis.')}
-                    className="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg transition"
+                    onClick={openIconModal}
+                    className="px-3 py-1.5 bg-white border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-800 text-slate-700 text-xs font-bold rounded-lg transition flex-shrink-0"
                   >
                     Ganti Ikon
                   </button>
@@ -715,121 +638,7 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
         </div>
       )}
 
-      {/* TAB 2: PENGGUNA (MANAJEMEN PENGGUNA) */}
-      {activeTab === 'pengguna' && (
-        <div className="space-y-5">
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="font-bold text-slate-800 text-base">Manajemen Pengguna & Otoritas Sistem</h3>
-              <p className="text-xs text-slate-500 mt-0.5">Kelola akun staf pengelola, peran akses, dan kredensial sistem</p>
-            </div>
-            <button
-              onClick={openAddUser}
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center space-x-1.5 shadow-sm"
-            >
-              <UserPlus className="w-4 h-4" />
-              <span>Tambah Pengguna Baru</span>
-            </button>
-          </div>
-
-          {/* User Table */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
-                  <tr>
-                    <th className="py-3.5 px-4">Pengguna</th>
-                    <th className="py-3.5 px-4">Kontak</th>
-                    <th className="py-3.5 px-4">Peran (Role)</th>
-                    <th className="py-3.5 px-4">Status</th>
-                    <th className="py-3.5 px-4">Aktivitas Terakhir</th>
-                    <th className="py-3.5 px-4 text-center">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {usersList.map((user) => {
-                    const initial = user.nama ? user.nama.charAt(0).toUpperCase() : 'U';
-                    const isSelf = currentUser && currentUser.email === user.email;
-
-                    return (
-                      <tr key={user.id} className="hover:bg-slate-50/70 transition">
-                        <td className="py-3.5 px-4">
-                          <div className="flex items-center space-x-3">
-                            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 text-white flex items-center justify-center font-bold text-sm shadow-sm">
-                              {initial}
-                            </div>
-                            <div>
-                              <div className="font-bold text-slate-800 flex items-center space-x-1.5">
-                                <span>{user.nama}</span>
-                                {isSelf && (
-                                  <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-semibold">Anda</span>
-                                )}
-                              </div>
-                              <span className="text-slate-400 text-[11px]">@{user.username}</span>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <div className="text-slate-700 font-medium">{user.email}</div>
-                          <div className="text-slate-400 text-[11px]">{user.no_hp || '-'}</div>
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold ${
-                            user.role === 'Super Admin' 
-                              ? 'bg-purple-100 text-purple-800 border border-purple-200' 
-                              : user.role === 'Pengelola'
-                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                              : 'bg-amber-100 text-amber-800 border border-amber-200'
-                          }`}>
-                            <Shield className="w-3 h-3 mr-1" />
-                            {user.role}
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <button
-                            onClick={() => toggleUserStatus(user.id)}
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition cursor-pointer ${
-                              user.status === 'Aktif'
-                                ? 'bg-emerald-100 text-emerald-700 hover:bg-rose-100 hover:text-rose-700'
-                                : 'bg-rose-100 text-rose-700 hover:bg-emerald-100 hover:text-emerald-700'
-                            }`}
-                            title="Klik untuk mengubah status"
-                          >
-                            ● {user.status}
-                          </button>
-                        </td>
-                        <td className="py-3.5 px-4 text-slate-500 font-medium">
-                          {user.lastActive || 'Baru'}
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <div className="flex items-center justify-center space-x-2">
-                            <button
-                              onClick={() => openEditUser(user)}
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-slate-100 transition"
-                              title="Edit Pengguna"
-                            >
-                              <Edit className="w-4 h-4" />
-                            </button>
-                            <button
-                              onClick={() => handleDeleteUser(user.id)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
-                              title="Hapus Pengguna"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: KATEGORI BIAYA */}
+      {/* TAB 2: KATEGORI BIAYA */}
       {activeTab === 'kategori' && (
         <div className="space-y-5">
           <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1137,126 +946,9 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
         </div>
       )}
 
-      {/* MODAL TAMBAH/EDIT PENGGUNA */}
-      {userModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden" onClick={e => e.stopPropagation()}>
-            <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <h3 className="font-bold text-slate-800 text-sm">
-                {isEditingUser ? 'Edit Akun Pengguna' : 'Tambah Pengguna Sistem'}
-              </h3>
-              <button onClick={() => setUserModalOpen(false)} className="p-1 rounded-lg text-slate-400 hover:text-slate-700">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveUser} className="p-5 space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
-                <input
-                  type="text"
-                  required
-                  value={userFormData.nama}
-                  onChange={e => setUserFormData({...userFormData, nama: e.target.value})}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Username</label>
-                  <input
-                    type="text"
-                    required
-                    value={userFormData.username}
-                    onChange={e => setUserFormData({...userFormData, username: e.target.value})}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">No. WhatsApp</label>
-                  <input
-                    type="text"
-                    value={userFormData.no_hp}
-                    onChange={e => setUserFormData({...userFormData, no_hp: e.target.value})}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Email</label>
-                <input
-                  type="email"
-                  required
-                  value={userFormData.email}
-                  onChange={e => setUserFormData({...userFormData, email: e.target.value})}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Peran (Role)</label>
-                  <select
-                    value={userFormData.role}
-                    onChange={e => setUserFormData({...userFormData, role: e.target.value})}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  >
-                    <option value="Super Admin">Super Admin</option>
-                    <option value="Pengelola">Pengelola</option>
-                    <option value="Staf Keuangan">Staf Keuangan</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Status</label>
-                  <select
-                    value={userFormData.status}
-                    onChange={e => setUserFormData({...userFormData, status: e.target.value})}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  >
-                    <option value="Aktif">Aktif</option>
-                    <option value="Nonaktif">Nonaktif</option>
-                  </select>
-                </div>
-              </div>
-
-              {!isEditingUser && (
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Password Awal</label>
-                  <input
-                    type="password"
-                    required
-                    placeholder="Minimal 6 karakter"
-                    value={userFormData.password}
-                    onChange={e => setUserFormData({...userFormData, password: e.target.value})}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
-                </div>
-              )}
-
-              <div className="pt-3 flex justify-end space-x-2 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => setUserModalOpen(false)}
-                  className="px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold"
-                >
-                  Simpan Pengguna
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
       {/* MODAL TAMBAH/EDIT KATEGORI BIAYA */}
       {kategoriModalOpen && (
+        <ModalPortal>
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden" onClick={e => e.stopPropagation()}>
             <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -1322,10 +1014,12 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
             </form>
           </div>
         </div>
+        </ModalPortal>
       )}
 
       {/* MODAL TAMBAH/EDIT METODE PEMBAYARAN */}
       {metodeModalOpen && (
+        <ModalPortal>
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden" onClick={e => e.stopPropagation()}>
             <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -1404,6 +1098,147 @@ export default function PengaturanView({ initialTab = 'profil', onTabChange, cur
             </form>
           </div>
         </div>
+        </ModalPortal>
+      )}
+
+      {/* MODAL GANTI IKON / LOGO USAHA */}
+      {iconModalOpen && (
+        <ModalPortal>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setIconModalOpen(false)}
+        >
+          <div
+            className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <div>
+                <h3 className="font-bold text-slate-800 text-sm">Ganti Ikon / Logo Sistem</h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  Perubahan akan otomatis diterapkan ke Sidebar, halaman Login, dan ikon tab browser
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIconModalOpen(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-700"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
+              {/* Pratinjau Ikon Aktif */}
+              <div className="flex items-center space-x-4 bg-emerald-950 text-white rounded-2xl p-4">
+                <div className="w-12 h-12 bg-white rounded-xl p-2 flex items-center justify-center shadow-md flex-shrink-0 overflow-hidden">
+                  <BrandIcon
+                    profil={{ ...profil, ...draftIcon }}
+                    iconClassName="w-6 h-6 text-emerald-800"
+                    imgClassName="w-full h-full object-contain rounded-lg"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-extrabold truncate">{profil.nama || 'Kontrakan Buti'}</p>
+                  <p className="text-[10px] text-emerald-200 uppercase tracking-wider font-semibold mt-0.5">
+                    Pratinjau Tampilan Sidebar &amp; Login
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleResetDefaultIcon}
+                  className="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-emerald-100 rounded-lg text-[11px] font-semibold transition flex items-center space-x-1 flex-shrink-0"
+                  title="Kembalikan ke ikon bawaan"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Default</span>
+                </button>
+              </div>
+
+              {/* Pilihan Ikon Sistem */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-2">Pilih Ikon Bawaan Sistem</label>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  {BRAND_ICON_OPTIONS.map((opt) => {
+                    const IconComp = opt.component;
+                    const isSelected = draftIcon.iconType === 'preset' && draftIcon.iconName === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          setIconUploadError('');
+                          setDraftIcon({
+                            iconType: 'preset',
+                            iconName: opt.id,
+                            iconImage: ''
+                          });
+                        }}
+                        className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition ${
+                          isSelected
+                            ? 'bg-emerald-50 border-emerald-500 text-emerald-800 ring-2 ring-emerald-500/20'
+                            : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                        }`}
+                      >
+                        <IconComp className={`w-5 h-5 mb-1 ${isSelected ? 'text-emerald-700' : 'text-slate-600'}`} />
+                        <span className="text-[10px] font-semibold leading-tight">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Upload Logo Custom */}
+              <div className="pt-2 border-t border-slate-100">
+                <label className="block text-xs font-bold text-slate-700 mb-2">Atau Unggah Logo Kustom (PNG / JPG / SVG)</label>
+                <input
+                  ref={iconFileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                  onChange={handleIconFileChange}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => iconFileInputRef.current?.click()}
+                  className="w-full py-3 px-4 border-2 border-dashed border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 rounded-xl text-xs font-semibold text-slate-600 transition flex items-center justify-center space-x-2"
+                >
+                  <Upload className="w-4 h-4 text-emerald-600" />
+                  <span>
+                    {draftIcon.iconType === 'image' && draftIcon.iconImage
+                      ? 'Ganti File Gambar Logo'
+                      : 'Pilih Gambar dari Perangkat (Maks. 5 MB)'}
+                  </span>
+                </button>
+                {iconUploadError && (
+                  <p className="mt-2 text-xs font-semibold text-rose-600 flex items-center space-x-1">
+                    <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>{iconUploadError}</span>
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end space-x-2">
+              <button
+                type="button"
+                onClick={() => setIconModalOpen(false)}
+                className="px-3.5 py-2 border border-slate-200 bg-white rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={handleApplyIcon}
+                className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm"
+              >
+                <Check className="w-4 h-4" />
+                <span>Terapkan ke Sistem</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        </ModalPortal>
       )}
     </div>
   );

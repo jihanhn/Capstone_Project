@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { formatRupiah, formatTanggal } from '../utils/formatters';
 import { showToast } from '../utils/toast';
+import ModalPortal from '../components/common/ModalPortal';
 
 // Opsi Standar Metode Pembayaran & Rekening Pengelola
 const DEFAULT_METODE_OPTIONS = [
@@ -938,6 +939,7 @@ export default function TransaksiView({ initialFilterUnit = '', initialFilterSta
       {/* MODAL 1: CATAT PEMBAYARAN BARU (INVOICE-BASED PARTIAL PAYMENT)            */}
       {/* ========================================================================= */}
       {isCreateModalOpen && (
+        <ModalPortal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -1267,12 +1269,14 @@ export default function TransaksiView({ initialFilterUnit = '', initialFilterSta
             </form>
           </div>
         </div>
+        </ModalPortal>
       )}
 
       {/* ========================================================================= */}
       {/* MODAL 2: POP-UP LIHAT DETAIL RIWAYAT PEMBAYARAN PADA TAGIHAN              */}
       {/* ========================================================================= */}
       {detailModalItem && (
+        <ModalPortal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -1419,6 +1423,7 @@ export default function TransaksiView({ initialFilterUnit = '', initialFilterSta
             </div>
           </div>
         </div>
+        </ModalPortal>
       )}
     </div>
   );

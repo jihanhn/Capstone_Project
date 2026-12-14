@@ -1,0 +1,963 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="erd-1" name="ERD Skema Relasional">
+    <mxGraphModel dx="3183" dy="1325" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tbl-maint" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;html=1;strokeWidth=1.5;fontSize=12;" value="tbl_pengeluaran_maintenance" vertex="1">
+          <mxGeometry height="318" width="295" x="-160" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r0" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r0-k" parent="tbl-maint-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="PK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r0-n" parent="tbl-maint-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=5;html=1;" value="id_pengeluaran" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r0-t" parent="tbl-maint-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="int4 (serial)" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r1" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r1-k" parent="tbl-maint-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="FK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r1-n" parent="tbl-maint-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="kode_kontrakan" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r1-t" parent="tbl-maint-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text (nullable)" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r2" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r2-k" parent="tbl-maint-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r2-n" parent="tbl-maint-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tanggal_pengeluaran" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r2-t" parent="tbl-maint-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r3" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r3-k" parent="tbl-maint-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r3-n" parent="tbl-maint-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tahun" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r3-t" parent="tbl-maint-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="int4" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r4" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r4-k" parent="tbl-maint-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r4-n" parent="tbl-maint-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="kategori" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r4-t" parent="tbl-maint-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r5" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r5-k" parent="tbl-maint-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r5-n" parent="tbl-maint-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="deskripsi" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r5-t" parent="tbl-maint-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r6" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r6-k" parent="tbl-maint-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r6-n" parent="tbl-maint-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="biaya" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r6-t" parent="tbl-maint-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r7" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r7-k" parent="tbl-maint-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r7-n" parent="tbl-maint-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="sumber_dana" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r7-t" parent="tbl-maint-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r8" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r8-k" parent="tbl-maint-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r8-n" parent="tbl-maint-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="keterangan" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r8-t" parent="tbl-maint-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r9" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r9-k" parent="tbl-maint-r9" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r9-n" parent="tbl-maint-r9" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="status_pengerjaan" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r9-t" parent="tbl-maint-r9" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r10" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r10-k" parent="tbl-maint-r10" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r10-n" parent="tbl-maint-r10" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tanggal_selesai" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r10-t" parent="tbl-maint-r10" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r11" parent="tbl-maint" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-maint-r11-k" parent="tbl-maint-r11" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r11-n" parent="tbl-maint-r11" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="created_at" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-maint-r11-t" parent="tbl-maint-r11" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="timestamptz" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;html=1;strokeWidth=1.5;fontSize=12;" value="tbl_riwayat_harga" vertex="1">
+          <mxGeometry height="150" width="280" x="870" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-harga-r0" parent="tbl-harga" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-harga-r0-k" parent="tbl-harga-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="PK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r0-n" parent="tbl-harga-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=5;html=1;" value="id_riwayat" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r0-t" parent="tbl-harga-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="int4 (serial)" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r1" parent="tbl-harga" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-harga-r1-k" parent="tbl-harga-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="FK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r1-n" parent="tbl-harga-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="kode_kontrakan" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r1-t" parent="tbl-harga-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r2" parent="tbl-harga" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-harga-r2-k" parent="tbl-harga-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r2-n" parent="tbl-harga-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="harga_lama" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r2-t" parent="tbl-harga-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r3" parent="tbl-harga" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-harga-r3-k" parent="tbl-harga-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r3-n" parent="tbl-harga-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="harga_baru" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r3-t" parent="tbl-harga-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r4" parent="tbl-harga" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-harga-r4-k" parent="tbl-harga-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r4-n" parent="tbl-harga-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tgl_berlaku" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-harga-r4-t" parent="tbl-harga-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;html=1;strokeWidth=1.5;fontSize=12;" value="tbl_kontrakan" vertex="1">
+          <mxGeometry height="150" width="280" x="420" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r0" parent="tbl-kontrakan" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r0-k" parent="tbl-kontrakan-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="PK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r0-n" parent="tbl-kontrakan-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=5;html=1;" value="kode_kontrakan" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r0-t" parent="tbl-kontrakan-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r1" parent="tbl-kontrakan" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r1-k" parent="tbl-kontrakan-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r1-n" parent="tbl-kontrakan-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="nama_kontrakan" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r1-t" parent="tbl-kontrakan-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r2" parent="tbl-kontrakan" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r2-k" parent="tbl-kontrakan-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r2-n" parent="tbl-kontrakan-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="harga_saat_ini" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r2-t" parent="tbl-kontrakan-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r3" parent="tbl-kontrakan" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r3-k" parent="tbl-kontrakan-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r3-n" parent="tbl-kontrakan-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="status_unit" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r3-t" parent="tbl-kontrakan-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r4" parent="tbl-kontrakan" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r4-k" parent="tbl-kontrakan-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r4-n" parent="tbl-kontrakan-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tgl_kosong_sejak" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-kontrakan-r4-t" parent="tbl-kontrakan-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;html=1;strokeWidth=1.5;fontSize=12;" value="tbl_penyewa" vertex="1">
+          <mxGeometry height="246" width="280" x="810" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r0" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r0-k" parent="tbl-penyewa-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="PK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r0-n" parent="tbl-penyewa-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=5;html=1;" value="id_penyewa" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r0-t" parent="tbl-penyewa-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r1" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r1-k" parent="tbl-penyewa-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="FK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r1-n" parent="tbl-penyewa-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="kode_kontrakan" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r1-t" parent="tbl-penyewa-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text (nullable)" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r2" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r2-k" parent="tbl-penyewa-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r2-n" parent="tbl-penyewa-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="nama_penyewa" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r2-t" parent="tbl-penyewa-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r3" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r3-k" parent="tbl-penyewa-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r3-n" parent="tbl-penyewa-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="no_hp" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r3-t" parent="tbl-penyewa-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r4" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r4-k" parent="tbl-penyewa-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r4-n" parent="tbl-penyewa-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="asal_ktp" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r4-t" parent="tbl-penyewa-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r5" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r5-k" parent="tbl-penyewa-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r5-n" parent="tbl-penyewa-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tgl_mulai_sewa" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r5-t" parent="tbl-penyewa-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r6" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r6-k" parent="tbl-penyewa-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r6-n" parent="tbl-penyewa-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tgl_selesai_sewa" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r6-t" parent="tbl-penyewa-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r7" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r7-k" parent="tbl-penyewa-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r7-n" parent="tbl-penyewa-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tgl_keluar_aktual" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r7-t" parent="tbl-penyewa-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r8" parent="tbl-penyewa" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-penyewa-r8-k" parent="tbl-penyewa-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r8-n" parent="tbl-penyewa-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="status_sewa" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-penyewa-r8-t" parent="tbl-penyewa-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;html=1;strokeWidth=1.5;fontSize=12;" value="tbl_transaksi_pembayaran" vertex="1">
+          <mxGeometry height="318" width="295" x="60" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r0" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r0-k" parent="tbl-trx-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="PK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r0-n" parent="tbl-trx-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=5;html=1;" value="id_transaksi" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r0-t" parent="tbl-trx-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="int4 (serial)" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r1" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r1-k" parent="tbl-trx-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="FK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r1-n" parent="tbl-trx-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="kode_kontrakan" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r1-t" parent="tbl-trx-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text (UK)" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r2" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r2-k" parent="tbl-trx-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="FK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r2-n" parent="tbl-trx-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="id_penyewa" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r2-t" parent="tbl-trx-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r3" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r3-k" parent="tbl-trx-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r3-n" parent="tbl-trx-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="periode_bulan_tahun" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r3-t" parent="tbl-trx-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text (UK)" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r4" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r4-k" parent="tbl-trx-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r4-n" parent="tbl-trx-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="status_pembayaran" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r4-t" parent="tbl-trx-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r5" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r5-k" parent="tbl-trx-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r5-n" parent="tbl-trx-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tgl_lunas" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r5-t" parent="tbl-trx-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r6" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r6-k" parent="tbl-trx-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r6-n" parent="tbl-trx-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="cicilan_1_rp" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r6-t" parent="tbl-trx-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r7" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r7-k" parent="tbl-trx-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r7-n" parent="tbl-trx-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="cicilan_2_rp" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r7-t" parent="tbl-trx-r7" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r8" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r8-k" parent="tbl-trx-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r8-n" parent="tbl-trx-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="total_terbayar" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r8-t" parent="tbl-trx-r8" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r9" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r9-k" parent="tbl-trx-r9" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r9-n" parent="tbl-trx-r9" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="harga_sewa_periode" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r9-t" parent="tbl-trx-r9" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r10" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r10-k" parent="tbl-trx-r10" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r10-n" parent="tbl-trx-r10" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="metode_pembayaran" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r10-t" parent="tbl-trx-r10" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r11" parent="tbl-trx" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="295" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-trx-r11-k" parent="tbl-trx-r11" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r11-n" parent="tbl-trx-r11" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="catatan" vertex="1">
+          <mxGeometry height="24" width="161" x="44" as="geometry">
+            <mxRectangle height="24" width="161" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-trx-r11-t" parent="tbl-trx-r11" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="205" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;html=1;strokeWidth=1.5;fontSize=12;" value="tbl_riwayat_pembayaran" vertex="1">
+          <mxGeometry height="198" width="280" x="520" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-bayar-r0" parent="tbl-bayar" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-bayar-r0-k" parent="tbl-bayar-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="PK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r0-n" parent="tbl-bayar-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=5;html=1;" value="id_pembayaran" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r0-t" parent="tbl-bayar-r0" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="int4 (serial)" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r1" parent="tbl-bayar" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-bayar-r1-k" parent="tbl-bayar-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;html=1;" value="FK" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r1-n" parent="tbl-bayar-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="id_transaksi" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r1-t" parent="tbl-bayar-r1" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="int4" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r2" parent="tbl-bayar" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-bayar-r2-k" parent="tbl-bayar-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r2-n" parent="tbl-bayar-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="nominal_bayar" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r2-t" parent="tbl-bayar-r2" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="numeric" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r3" parent="tbl-bayar" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-bayar-r3-k" parent="tbl-bayar-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r3-n" parent="tbl-bayar-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="tanggal_bayar" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r3-t" parent="tbl-bayar-r3" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="date" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r4" parent="tbl-bayar" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-bayar-r4-k" parent="tbl-bayar-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r4-n" parent="tbl-bayar-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="metode_pembayaran" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r4-t" parent="tbl-bayar-r4" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r5" parent="tbl-bayar" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-bayar-r5-k" parent="tbl-bayar-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r5-n" parent="tbl-bayar-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="catatan" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r5-t" parent="tbl-bayar-r5" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="text" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r6" parent="tbl-bayar" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="280" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl-bayar-r6-k" parent="tbl-bayar-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="44" as="geometry">
+            <mxRectangle height="24" width="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r6-n" parent="tbl-bayar-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=0;html=1;" value="created_at" vertex="1">
+          <mxGeometry height="24" width="146" x="44" as="geometry">
+            <mxRectangle height="24" width="146" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl-bayar-r6-t" parent="tbl-bayar-r6" style="shape=partialRectangle;connectable=0;top=0;left=0;bottom=0;right=0;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;html=1;" value="timestamptz" vertex="1">
+          <mxGeometry height="24" width="90" x="190" as="geometry">
+            <mxRectangle height="24" width="90" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd-13" edge="1" parent="1" source="tbl-kontrakan-r0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;fontSize=10.5;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#ffffff;exitX=-0.003;exitY=0.793;exitDx=0;exitDy=0;entryX=1.001;entryY=0.786;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;" target="tbl-maint-r3" value="0..1 : N memiliki biaya">
+          <mxGeometry relative="1" x="0.0531" y="-4" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="320" y="159" />
+              <mxPoint x="320" y="160" />
+              <mxPoint x="160" y="160" />
+            </Array>
+            <mxPoint x="592.5" y="162.50000000000006" as="sourcePoint" />
+            <mxPoint x="160" y="166" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd-14" edge="1" parent="1" source="tbl-kontrakan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;fontSize=10.5;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.55;entryDx=0;entryDy=0;" target="tbl-harga" value="1 : N memiliki">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd-15" edge="1" parent="1" source="tbl-kontrakan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;fontSize=10.5;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#ffffff;exitX=1;exitY=0.78;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="tbl-penyewa" value="0..1 : N ditempati">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd-16" edge="1" parent="1" source="tbl-kontrakan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;fontSize=10.5;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#ffffff;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="tbl-trx" value="1 : N memiliki tagihan">
+          <mxGeometry relative="1" x="0.0008" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="230" />
+              <mxPoint x="400" y="420" />
+              <mxPoint x="281.3" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd-17" edge="1" parent="1" source="tbl-penyewa-r6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;fontSize=10.5;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#ffffff;" target="tbl-trx-r0" value="1 : N melakukan">
+          <mxGeometry relative="1" x="0.0135" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd-18" edge="1" parent="1" source="tbl-trx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;fontSize=10.5;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tbl-bayar" value="1 : N dirinci oleh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

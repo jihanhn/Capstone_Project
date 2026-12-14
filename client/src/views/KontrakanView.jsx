@@ -7,6 +7,7 @@ import {
 import { formatRupiah, formatTanggal } from '../utils/formatters';
 import { showToast } from '../utils/toast';
 import VacancyLossModal from '../components/modals/VacancyLossModal';
+import ModalPortal from '../components/common/ModalPortal';
 
 export default function KontrakanView({ initialSearchQuery = '', onSearchClear }) {
   const [units, setUnits] = useState([]);
@@ -590,6 +591,7 @@ export default function KontrakanView({ initialSearchQuery = '', onSearchClear }
 
       {/* MODAL */}
       {isModalOpen && (
+        <ModalPortal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -827,6 +829,7 @@ export default function KontrakanView({ initialSearchQuery = '', onSearchClear }
             </form>
           </div>
         </div>
+        </ModalPortal>
       )}
 
       {/* VACANCY LOSS MODAL POPUP */}

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { formatRupiah, formatTanggal } from '../utils/formatters';
 import { showToast } from '../utils/toast';
+import ModalPortal from '../components/common/ModalPortal';
 
 export default function BiayaView() {
   const [biayaList, setBiayaList] = useState([]);
@@ -446,6 +447,7 @@ export default function BiayaView() {
 
       {/* MODAL INPUT PENGELUARAN & PEMELIHARAAN BARU */}
       {isModalOpen && (
+        <ModalPortal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -635,6 +637,7 @@ export default function BiayaView() {
             </form>
           </div>
         </div>
+        </ModalPortal>
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Plus, Edit, Trash2, MessageSquare, AlertCircle, X, Search, Users, Phone, MapPin, CalendarDays, Home, RotateCcw, SlidersHorizontal, Calendar, Lock, Sparkles } from 'lucide-react';
 import { showToast } from '../utils/toast';
+import ModalPortal from '../components/common/ModalPortal';
 
 export default function PenyewaView({ initialSearchQuery = '', onSearchClear }) {
   const [penyewaList, setPenyewaList] = useState([]);
@@ -624,6 +625,7 @@ export default function PenyewaView({ initialSearchQuery = '', onSearchClear }) 
       </div>
 
       {isModalOpen && (
+        <ModalPortal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -782,6 +784,7 @@ export default function PenyewaView({ initialSearchQuery = '', onSearchClear }) 
             </form>
           </div>
         </div>
+        </ModalPortal>
       )}
     </div>
   );
