@@ -400,7 +400,7 @@ export default function LaporanView() {
                       </td>
                       <td className="p-2.5">
                         <span className="px-2 py-0.5 bg-slate-100 rounded text-[11px] font-semibold text-slate-700">
-                          {item.metode_pembayaran || 'Transfer Bank'}
+                          {item.metode_pembayaran || 'Tunai Langsung (Cash)'}
                         </span>
                       </td>
                       <td className="p-2.5">

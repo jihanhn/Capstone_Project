@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   RefreshCw,
   TrendingUp,
@@ -21,7 +21,9 @@ import {
   ArrowRight,
   Calendar,
   X,
-  Wrench
+  Wrench,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import {
   ComposedChart, Line, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -33,18 +35,18 @@ import VacancyLossModal from '../components/modals/VacancyLossModal';
 import { showToast } from '../utils/toast';
 
 const MONTH_LIST = [
-  { value: '01', name: 'Januari', short: 'Jan' },
-  { value: '02', name: 'Februari', short: 'Feb' },
-  { value: '03', name: 'Maret', short: 'Mar' },
-  { value: '04', name: 'April', short: 'Apr' },
-  { value: '05', name: 'Mei', short: 'Mei' },
-  { value: '06', name: 'Juni', short: 'Jun' },
-  { value: '07', name: 'Juli', short: 'Jul' },
-  { value: '08', name: 'Agustus', short: 'Agu' },
-  { value: '09', name: 'September', short: 'Sep' },
-  { value: '10', name: 'Oktober', short: 'Okt' },
-  { value: '11', name: 'November', short: 'Nov' },
-  { value: '12', name: 'Desember', short: 'Des' }
+  { value: '01', name: 'Januari', label: 'January', short: 'Jan' },
+  { value: '02', name: 'Februari', label: 'February', short: 'Feb' },
+  { value: '03', name: 'Maret', label: 'March', short: 'Mar' },
+  { value: '04', name: 'April', label: 'April', short: 'Apr' },
+  { value: '05', name: 'Mei', label: 'May', short: 'May' },
+  { value: '06', name: 'Juni', label: 'June', short: 'Jun' },
+  { value: '07', name: 'Juli', label: 'July', short: 'Jul' },
+  { value: '08', name: 'Agustus', label: 'August', short: 'Aug' },
+  { value: '09', name: 'September', label: 'September', short: 'Sep' },
+  { value: '10', name: 'Oktober', label: 'October', short: 'Oct' },
+  { value: '11', name: 'November', label: 'November', short: 'Nov' },
+  { value: '12', name: 'Desember', label: 'December', short: 'Dec' }
 ];
 
 export default function DashboardView() {
@@ -53,6 +55,11 @@ export default function DashboardView() {
   const currentMonth = String(today.getMonth() + 1).padStart(2, '0');
   const [selectedYear, setSelectedYear] = useState(currentYear.toString());
   const [selectedMonth, setSelectedMonth] = useState(''); // '' = Semua Bulan (Akumulasi Tahunan)
+
+  // State untuk Custom Month & Year Picker Popover (Mirip Mockup)
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const [viewingYear, setViewingYear] = useState(currentYear.toString());
+  const pickerRef = useRef(null);
 
   const [stats, setStats] = useState(null);
   const [trendData, setTrendData] = useState([]);
@@ -70,13 +77,33 @@ export default function DashboardView() {
 
   const [loading, setLoading] = useState(true);
 
-  const yearList = Array.from(new Array(11), (val, index) => currentYear + 5 - index);
+  // Daftar tahun dari 2031 hingga 2019
+  const yearList = Array.from(new Array(13), (val, index) => (currentYear + 5) - index);
 
   const selectedMonthObj = MONTH_LIST.find(m => m.value === selectedMonth);
   const selectedMonthName = selectedMonthObj ? selectedMonthObj.name : null;
   const activePeriodeLabel = selectedMonthName
     ? `${selectedMonthName} ${selectedYear}`
     : `Tahun ${selectedYear}`;
+
+  const pickerButtonLabel = selectedMonthObj
+    ? `${selectedMonthObj.label} ${selectedYear}`
+    : `Semua Bulan ${selectedYear}`;
+
+  // Handle click outside untuk menutup Date Picker
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (pickerRef.current && !pickerRef.current.contains(event.target)) {
+        setIsPickerOpen(false);
+      }
+    };
+    if (isPickerOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isPickerOpen]);
 
   const fetchDashboardData = async () => {
     setLoading(true);
@@ -248,54 +275,131 @@ export default function DashboardView() {
           </p>
         </div>
 
-        {/* FILTER BULAN & TAHUN INTERAKTIF */}
+        {/* FILTER BULAN & TAHUN INTERAKTIF - DATE PICKER POPOVER */}
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Dropdown Filter Bulan */}
-          <div className="bg-white px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 shadow-sm flex items-center space-x-2">
-            <span className="text-slate-500 font-medium text-xs sm:text-sm">Bulan:</span>
-            <select
-              value={selectedMonth}
-              onChange={(e) => setSelectedMonth(e.target.value)}
-              className="bg-transparent outline-none cursor-pointer text-emerald-700 font-bold text-xs sm:text-sm"
-              title="Filter Laporan Berdasarkan Bulan"
-            >
-              <option value="">Semua Bulan (Tahunan)</option>
-              {MONTH_LIST.map(m => (
-                <option key={m.value} value={m.value}>
-                  {m.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Dropdown Filter Tahun */}
-          <div className="bg-white px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 shadow-sm flex items-center space-x-2">
-            <span className="text-slate-500 font-medium text-xs sm:text-sm">Tahun:</span>
-            <select
-              value={selectedYear}
-              onChange={(e) => setSelectedYear(e.target.value)}
-              className="bg-transparent outline-none cursor-pointer text-emerald-700 font-bold text-xs sm:text-sm"
-              title="Filter Laporan Berdasarkan Tahun"
-            >
-              {yearList.map(y => (
-                <option key={y} value={y}>{y}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Tombol Cepat Reset Filter Bulan */}
-          {selectedMonth && (
+          {/* Custom Date/Month/Year Picker Trigger */}
+          <div className="relative" ref={pickerRef}>
             <button
-              onClick={() => setSelectedMonth('')}
-              className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold transition flex items-center space-x-1"
-              title="Kembali ke Rekap Semua Bulan"
+              type="button"
+              onClick={() => {
+                setViewingYear(selectedYear);
+                setIsPickerOpen(!isPickerOpen);
+              }}
+              className="bg-white hover:bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 shadow-sm flex items-center justify-between gap-3 min-w-[170px] transition cursor-pointer"
+              title="Pilih Bulan & Tahun"
             >
-              <X className="w-3.5 h-3.5" />
-              <span>Semua Bulan</span>
+              <span className="font-semibold text-slate-800">{pickerButtonLabel}</span>
+              <Calendar className="w-4 h-4 text-slate-600 shrink-0" />
             </button>
-          )}
 
-          <button onClick={fetchDashboardData} className="p-2.5 bg-white shadow-sm border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl transition" title="Segarkan Data">
+            {/* Popover Dropdown Card (Sesuai Mockup) */}
+            {isPickerOpen && (
+              <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl border border-slate-200 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+                {/* Year Header Bar */}
+                <div className="flex items-center justify-between px-3.5 py-2 bg-[#ececec] border-b border-slate-200">
+                  <span className="text-sm font-bold text-slate-800">
+                    {viewingYear}
+                  </span>
+                  <div className="flex items-center space-x-1">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const nextY = String(Number(viewingYear) - 1);
+                        setViewingYear(nextY);
+                        setSelectedYear(nextY);
+                      }}
+                      className="p-1 hover:bg-slate-300/70 rounded text-slate-600 transition"
+                      title="Tahun Sebelumnya"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <select
+                      value={viewingYear}
+                      onChange={(e) => {
+                        e.stopPropagation();
+                        setViewingYear(e.target.value);
+                        setSelectedYear(e.target.value);
+                      }}
+                      className="bg-transparent text-xs font-semibold text-slate-700 cursor-pointer outline-none hover:text-slate-900"
+                      title="Pilih Tahun"
+                    >
+                      {yearList.map(y => (
+                        <option key={y} value={String(y)}>{y}</option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const nextY = String(Number(viewingYear) + 1);
+                        setViewingYear(nextY);
+                        setSelectedYear(nextY);
+                      }}
+                      className="p-1 hover:bg-slate-300/70 rounded text-slate-600 transition"
+                      title="Tahun Berikutnya"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* 3x4 Month Grid */}
+                <div className="p-3 grid grid-cols-4 gap-y-3 gap-x-2 text-center">
+                  {MONTH_LIST.map((m) => {
+                    const isSelected = selectedMonth === m.value && selectedYear === viewingYear;
+                    return (
+                      <button
+                        key={m.value}
+                        type="button"
+                        onClick={() => {
+                          setSelectedYear(viewingYear);
+                          setSelectedMonth(m.value);
+                          setIsPickerOpen(false);
+                        }}
+                        className={`py-1.5 px-1 text-xs transition rounded flex items-center justify-center cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#4d4d4d] text-white font-bold shadow border border-black/70'
+                            : 'text-slate-700 hover:bg-slate-100 font-medium'
+                        }`}
+                      >
+                        {m.short}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Footer Actions */}
+                <div className="flex items-center justify-between px-4 py-2.5 border-t border-slate-100 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedYear(viewingYear);
+                      setSelectedMonth('');
+                      setIsPickerOpen(false);
+                    }}
+                    className="text-sky-600 hover:text-sky-700 font-medium cursor-pointer transition hover:underline"
+                  >
+                    Clear
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedYear(currentYear.toString());
+                      setSelectedMonth(currentMonth);
+                      setViewingYear(currentYear.toString());
+                      setIsPickerOpen(false);
+                    }}
+                    className="text-sky-600 hover:text-sky-700 font-medium cursor-pointer transition hover:underline"
+                  >
+                    This month
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <button onClick={fetchDashboardData} className="p-2.5 bg-white shadow-sm border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl transition cursor-pointer" title="Segarkan Data">
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
         </div>
@@ -452,6 +556,7 @@ export default function DashboardView() {
                   <Legend
                     iconType="circle"
                     wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }}
+                    formatter={(value) => <span className="text-slate-700 font-medium ml-1">{value}</span>}
                   />
                   {/* Potensi Penuh (Garis Putus-putus Indigo) */}
                   <Line
@@ -464,7 +569,7 @@ export default function DashboardView() {
                     dot={false}
                   />
                   {/* Realisasi Pendapatan (Bar Hijau) */}
-                  <Bar dataKey="realisasi" name="Realisasi Pendapatan" radius={[2, 2, 0, 0]} maxBarSize={14}>
+                  <Bar dataKey="realisasi" name="Realisasi Pendapatan" fill="#059669" radius={[2, 2, 0, 0]} maxBarSize={14}>
                     {trendData.map((entry, index) => {
                       const isSelected = selectedMonth && entry.periode === `${selectedYear}-${selectedMonth}`;
                       const isDimmed = selectedMonth && !isSelected;
@@ -480,7 +585,7 @@ export default function DashboardView() {
                     })}
                   </Bar>
                   {/* Tunggakan Sewa (Bar Merah/Rose) */}
-                  <Bar dataKey="tunggakan" name="Tunggakan Sewa" radius={[2, 2, 0, 0]} maxBarSize={14}>
+                  <Bar dataKey="tunggakan" name="Tunggakan Sewa" fill="#E11D48" radius={[2, 2, 0, 0]} maxBarSize={14}>
                     {trendData.map((entry, index) => {
                       const isSelected = selectedMonth && entry.periode === `${selectedYear}-${selectedMonth}`;
                       const isDimmed = selectedMonth && !isSelected;
@@ -496,7 +601,7 @@ export default function DashboardView() {
                     })}
                   </Bar>
                   {/* Biaya Pemeliharaan (Bar Slate) */}
-                  <Bar dataKey="biaya" name="Biaya Pemeliharaan" radius={[2, 2, 0, 0]} maxBarSize={14}>
+                  <Bar dataKey="biaya" name="Biaya Pemeliharaan" fill="#64748B" radius={[2, 2, 0, 0]} maxBarSize={14}>
                     {trendData.map((entry, index) => {
                       const isSelected = selectedMonth && entry.periode === `${selectedYear}-${selectedMonth}`;
                       const isDimmed = selectedMonth && !isSelected;

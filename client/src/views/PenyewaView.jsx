@@ -553,7 +553,11 @@ export default function PenyewaView({ initialSearchQuery = '', onSearchClear }) 
                   {p.status_berjalan === 'Aktif' ? (
                     <span className="text-[10px] font-bold uppercase px-2 py-1 rounded border bg-emerald-50 text-emerald-700 border-emerald-200 flex items-center space-x-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                      <span>{p.kode_unit_sekarang ? `Aktif: Unit ${p.kode_unit_sekarang}` : 'Aktif (Tanpa Unit)'}</span>
+                      <span>
+                        {p.total_unit_disewa && p.total_unit_disewa > 1 
+                          ? `Aktif (${p.total_unit_disewa} Unit: ${p.kode_unit_sekarang})` 
+                          : p.kode_unit_sekarang ? `Aktif: Unit ${p.kode_unit_sekarang}` : 'Aktif (Tanpa Unit)'}
+                      </span>
                     </span>
                   ) : (
                     <span className="text-[10px] font-bold uppercase px-2 py-1 rounded border bg-rose-50 text-rose-700 border-rose-200 flex items-center space-x-1">
@@ -569,6 +573,17 @@ export default function PenyewaView({ initialSearchQuery = '', onSearchClear }) 
                 </h3>
 
                 <div className="space-y-1.5 text-xs text-slate-500">
+                  <div className="flex items-center space-x-2">
+                    <Home className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                    <span className="truncate">
+                      Unit: <strong className="text-slate-800">{p.kode_unit_sekarang || p.kode_kontrakan || '-'}</strong>
+                      {p.total_unit_disewa && p.total_unit_disewa > 1 && (
+                        <span className="ml-1.5 text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-bold">
+                          {p.total_unit_disewa} Unit Disewa
+                        </span>
+                      )}
+                    </span>
+                  </div>
                   <div className="flex items-center space-x-2">
                     <Phone className="w-3.5 h-3.5 text-slate-400" />
                     <span>{p.no_hp || '-'}</span>
@@ -709,39 +724,78 @@ export default function PenyewaView({ initialSearchQuery = '', onSearchClear }) 
               </div>
 
               {/* DROPDOWN PEMILIHAN UNIT */}
+              {/* PEMILIHAN UNIT KONTRAKAN (BISA > 1 UNIT) */}
               <div>
-                 <div className="flex items-center justify-between mb-1">
-                   <label className="block text-xs font-semibold text-slate-600">Unit Kontrakan yang Ditempati</label>
-                   <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
-                     {unitList.filter(u => u.status_unit === 'Kosong' || u.status_realtime === 'Kosong').length} Kamar Kosong
-                   </span>
-                 </div>
-                 <select
-                    value={formData.kode_kontrakan}
-                    onChange={(e) => setFormData({ ...formData, kode_kontrakan: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800"
-                  >
-                    <option value="">-- Pilih Unit (Biarkan kosong jika belum ada) --</option>
-                    {unitList
-                      .filter(u => {
-                        const isKosong = u.status_unit === 'Kosong' || u.status_realtime === 'Kosong';
-                        const isCurrent = isEditMode && (u.kode_kontrakan === formData.kode_kontrakan);
-                        return isKosong || isCurrent;
-                      })
-                      .map((u) => {
-                        const isCurrent = isEditMode && (u.kode_kontrakan === formData.kode_kontrakan);
-                        return (
-                          <option key={u.kode_kontrakan} value={u.kode_kontrakan}>
-                            {u.kode_kontrakan} - {u.nama_kontrakan} {isCurrent ? '(Unit Saat Ini)' : '(Tersedia / Kosong)'}
-                          </option>
-                        );
-                      })}
-                  </select>
-                  {unitList.filter(u => u.status_unit === 'Kosong' || u.status_realtime === 'Kosong').length === 0 && !formData.kode_kontrakan && (
-                    <p className="text-[11px] text-amber-600 font-medium mt-1">
-                      ⚠️ Seluruh unit kamar kontrakan saat ini sedang terisi penuh.
-                    </p>
-                  )}
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700">Unit Kontrakan yang Ditempati</label>
+                  <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+                    {unitList.filter(u => u.status_unit === 'Kosong' || u.status_realtime === 'Kosong').length} Kamar Kosong
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-500 mb-2">
+                  Pilih satu atau lebih unit kontrakan jika penyewa menyewa lebih dari 1 kamar:
+                </p>
+                <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 bg-slate-50 border border-slate-200 rounded-xl">
+                  {unitList.map((u) => {
+                    const selectedCodes = String(formData.kode_kontrakan || '')
+                      .split(',')
+                      .map(s => s.trim())
+                      .filter(Boolean);
+                    const isChecked = selectedCodes.includes(u.kode_kontrakan);
+                    const isAvailable = u.status_unit === 'Kosong' || u.status_realtime === 'Kosong' || isChecked;
+                    
+                    return (
+                      <label
+                        key={u.kode_kontrakan}
+                        className={`flex items-start gap-2 p-2 rounded-lg border text-xs cursor-pointer transition ${
+                          isChecked
+                            ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-semibold'
+                            : isAvailable
+                            ? 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
+                            : 'bg-slate-100 border-slate-200 text-slate-400 opacity-60 cursor-not-allowed'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          disabled={!isAvailable}
+                          checked={isChecked}
+                          onChange={(e) => {
+                            let updated;
+                            if (e.target.checked) {
+                              updated = [...selectedCodes, u.kode_kontrakan];
+                            } else {
+                              updated = selectedCodes.filter(k => k !== u.kode_kontrakan);
+                            }
+                            setFormData(prev => ({ ...prev, kode_kontrakan: updated.join(', ') }));
+                          }}
+                          className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="font-bold flex items-center justify-between">
+                            <span>{u.kode_kontrakan}</span>
+                            {isChecked && (
+                              <span className="text-[9px] bg-emerald-200 text-emerald-800 px-1 py-0.2 rounded font-bold">Dipilih</span>
+                            )}
+                          </div>
+                          <div className="text-[11px] text-slate-500 truncate">{u.nama_kontrakan}</div>
+                          <div className="text-[10px] text-slate-400">
+                            {u.status_realtime === 'Terisi' && !isChecked ? 'Terisi penyewa lain' : `Rp ${parseInt(u.harga_saat_ini || 0).toLocaleString('id-ID')}/bln`}
+                          </div>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+                {formData.kode_kontrakan ? (
+                  <div className="mt-1.5 text-[11px] text-emerald-700 font-medium flex items-center gap-1">
+                    <span>✓ Unit terpilih:</span>
+                    <span className="font-bold">{formData.kode_kontrakan}</span>
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-slate-400 mt-1 italic">
+                    Belum ada unit yang dipilih (penyewa tanpa unit).
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-2 gap-3">

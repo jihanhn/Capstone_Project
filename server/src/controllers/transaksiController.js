@@ -47,7 +47,7 @@ const getAllTransaksi = async (req, res) => {
         id_transaksi: r.id_transaksi,
         nominal_bayar: parseFloat(r.nominal_bayar) || 0,
         tanggal_bayar: r.tanggal_bayar,
-        metode_pembayaran: r.metode_pembayaran || 'Transfer Bank',
+        metode_pembayaran: r.metode_pembayaran || 'Tunai Langsung (Cash)',
         catatan: r.catatan,
         created_at: r.created_at
       });
@@ -72,7 +72,7 @@ const getAllTransaksi = async (req, res) => {
       // Metode pembayaran terkini
       const latestMetode = riwayat_transaksi.length > 0
         ? [...riwayat_transaksi].sort((a, b) => new Date(b.tanggal_bayar) - new Date(a.tanggal_bayar))[0].metode_pembayaran
-        : (t.metode_pembayaran || 'Transfer Bank');
+        : (t.metode_pembayaran || 'Tunai Langsung (Cash)');
 
       // Strict Rule: Jatuh tempo statis dari tgl_mulai_sewa penyewa
       const risk = computeRiskScore({
@@ -132,7 +132,7 @@ const createTransaksi = async (req, res) => {
 
     const cleanMetode = (metode_pembayaran && String(metode_pembayaran).trim() !== '')
       ? String(metode_pembayaran).trim()
-      : 'Transfer Bank';
+      : 'Tunai Langsung (Cash)';
 
     let targetIdTransaksi = id_tagihan ? parseInt(id_tagihan, 10) : null;
     let invoice = null;
@@ -153,14 +153,22 @@ const createTransaksi = async (req, res) => {
         return res.status(400).json({ error: 'Pilih tagihan atau lengkapi penyewa, unit, dan periode' });
       }
 
-      // Validasi unit penyewa
-      const penyewa = await db.getAsync('SELECT kode_kontrakan, nama_penyewa FROM tbl_penyewa WHERE id_penyewa = ?', [id_penyewa]);
-      if (!penyewa) {
-        return res.status(404).json({ error: 'Data penyewa tidak ditemukan' });
-      }
-      if (penyewa.kode_kontrakan && penyewa.kode_kontrakan !== kode_kontrakan) {
+      // Validasi unit penyewa: pastikan unit yang dibayar disewa oleh penyewa (bisa lebih dari 1 unit)
+      const validRental = await db.getAsync(`
+        SELECT 1 FROM tbl_penyewa_unit 
+        WHERE id_penyewa = ? AND kode_kontrakan = ? AND status_sewa = 'Aktif'
+        UNION
+        SELECT 1 FROM tbl_penyewa 
+        WHERE id_penyewa = ? AND (kode_kontrakan = ? OR kode_kontrakan LIKE ?)
+      `, [id_penyewa, kode_kontrakan, id_penyewa, kode_kontrakan, `%${kode_kontrakan}%`]);
+
+      if (!validRental) {
+        const penyewa = await db.getAsync('SELECT kode_kontrakan, nama_penyewa FROM tbl_penyewa WHERE id_penyewa = ?', [id_penyewa]);
+        if (!penyewa) {
+          return res.status(404).json({ error: 'Data penyewa tidak ditemukan' });
+        }
         return res.status(400).json({
-          error: `Penyewa ${penyewa.nama_penyewa} hanya dapat membayar unit yang ditempatinya (${penyewa.kode_kontrakan})`
+          error: `Penyewa ${penyewa.nama_penyewa} tidak terdaftar menyewa unit ${kode_kontrakan}`
         });
       }
 
@@ -369,7 +377,7 @@ const getArusKasMasuk = async (req, res) => {
 
     const rekapMetode = {};
     rows.forEach(r => {
-      const m = r.metode_pembayaran || 'Transfer Bank';
+      const m = r.metode_pembayaran || 'Tunai Langsung (Cash)';
       rekapMetode[m] = (rekapMetode[m] || 0) + (parseFloat(r.nominal_bayar) || 0);
     });
 

@@ -4,9 +4,6 @@ const getAllPenyewa = async (req, res) => {
   try {
     const penyewa = await db.allAsync(`
       SELECT p.*,
-        p.kode_kontrakan as kode_unit_sekarang,
-        k.nama_kontrakan,
-        k.harga_saat_ini as harga_sewa_bulan,
         CASE 
           WHEN p.status_sewa = 'Tidak Aktif' THEN 'Tidak Aktif'
           WHEN p.tgl_keluar_aktual IS NOT NULL AND p.tgl_keluar_aktual <= CURRENT_DATE THEN 'Tidak Aktif'
@@ -15,10 +12,57 @@ const getAllPenyewa = async (req, res) => {
           ELSE 'Aktif'
         END as status_berjalan
       FROM tbl_penyewa p
-      LEFT JOIN tbl_kontrakan k ON p.kode_kontrakan = k.kode_kontrakan
       ORDER BY p.id_penyewa ASC
     `);
-    res.json(penyewa);
+
+    // Ambil seluruh relasi unit aktif dari tbl_penyewa_unit
+    const allUnits = await db.allAsync(`
+      SELECT pu.id_penyewa, pu.kode_kontrakan, pu.status_sewa, k.nama_kontrakan, k.harga_saat_ini
+      FROM tbl_penyewa_unit pu
+      JOIN tbl_kontrakan k ON pu.kode_kontrakan = k.kode_kontrakan
+      ORDER BY pu.kode_kontrakan ASC
+    `);
+
+    const unitsByTenant = {};
+    for (const u of allUnits) {
+      if (!unitsByTenant[u.id_penyewa]) unitsByTenant[u.id_penyewa] = [];
+      unitsByTenant[u.id_penyewa].push({
+        kode_kontrakan: u.kode_kontrakan,
+        nama_kontrakan: u.nama_kontrakan,
+        harga_saat_ini: parseFloat(u.harga_saat_ini) || 0,
+        status_sewa: u.status_sewa
+      });
+    }
+
+    const enriched = penyewa.map(p => {
+      const rentedUnits = (unitsByTenant[p.id_penyewa] || []).filter(u => u.status_sewa === 'Aktif');
+      
+      let finalUnitList = rentedUnits;
+      if (finalUnitList.length === 0 && p.kode_kontrakan) {
+        const kodes = String(p.kode_kontrakan).split(',').map(s => s.trim()).filter(Boolean);
+        finalUnitList = kodes.map(k => ({
+          kode_kontrakan: k,
+          nama_kontrakan: `Unit ${k}`,
+          harga_saat_ini: 0,
+          status_sewa: p.status_sewa
+        }));
+      }
+
+      const kodeStr = finalUnitList.map(u => u.kode_kontrakan).join(', ') || p.kode_kontrakan || '';
+      const namaUnitStr = finalUnitList.map(u => u.nama_kontrakan).join(', ') || '';
+      const totalHarga = finalUnitList.reduce((sum, u) => sum + (u.harga_saat_ini || 0), 0);
+
+      return {
+        ...p,
+        unit_list: finalUnitList,
+        total_unit_disewa: finalUnitList.length,
+        kode_unit_sekarang: kodeStr,
+        nama_kontrakan: namaUnitStr,
+        harga_sewa_bulan: totalHarga
+      };
+    });
+
+    res.json(enriched);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -30,7 +74,6 @@ const getNextPenyewaId = async () => {
   let maxNum = 0;
   for (const r of rows) {
     if (!r.id_penyewa) continue;
-    // Cek pattern P001, P016, PYW-001, atau angka berapapun
     const match = r.id_penyewa.match(/^P(?:YW-?)?(\d+)$/i) || r.id_penyewa.match(/(\d+)/);
     if (match) {
       const num = parseInt(match[1], 10);
@@ -61,14 +104,23 @@ const getNextId = async (req, res) => {
   }
 };
 
+const parseUnitList = (kode_kontrakan, kode_kontrakan_list) => {
+  if (Array.isArray(kode_kontrakan_list) && kode_kontrakan_list.length > 0) {
+    return kode_kontrakan_list.map(s => String(s).trim()).filter(Boolean);
+  }
+  if (kode_kontrakan && String(kode_kontrakan).trim() !== '') {
+    return String(kode_kontrakan).split(',').map(s => s.trim()).filter(Boolean);
+  }
+  return [];
+};
+
 const createPenyewa = async (req, res) => {
   try {
-    let { id_penyewa, nama_penyewa, no_hp, asal_ktp, tgl_mulai_sewa, tgl_selesai_sewa, kode_kontrakan } = req.body;
+    let { id_penyewa, nama_penyewa, no_hp, asal_ktp, tgl_mulai_sewa, tgl_selesai_sewa, kode_kontrakan, kode_kontrakan_list } = req.body;
     if (!nama_penyewa || !no_hp || !tgl_mulai_sewa) {
       return res.status(400).json({ error: 'Nama, no HP, dan tanggal mulai sewa wajib diisi' });
     }
 
-    // Auto-generate ID standar jika tidak diisi, kosong, atau placeholder
     if (
       !id_penyewa || 
       String(id_penyewa).trim() === '' || 
@@ -81,21 +133,29 @@ const createPenyewa = async (req, res) => {
     }
 
     const cleanTglSelesai = tgl_selesai_sewa && String(tgl_selesai_sewa).trim() !== '' ? tgl_selesai_sewa : null;
-    const cleanKodeUnit = kode_kontrakan && String(kode_kontrakan).trim() !== '' ? kode_kontrakan : null;
+    const unitList = parseUnitList(kode_kontrakan, kode_kontrakan_list);
+    const kodeKontrakanStr = unitList.join(', ') || null;
 
     await db.runAsync(
       'INSERT INTO tbl_penyewa (id_penyewa, nama_penyewa, no_hp, asal_ktp, tgl_mulai_sewa, tgl_selesai_sewa, kode_kontrakan, status_sewa, tgl_keluar_aktual) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [id_penyewa, nama_penyewa.trim(), no_hp.trim(), asal_ktp ? asal_ktp.trim() : null, tgl_mulai_sewa, cleanTglSelesai, cleanKodeUnit, 'Aktif', null]
+      [id_penyewa, nama_penyewa.trim(), no_hp.trim(), asal_ktp ? asal_ktp.trim() : null, tgl_mulai_sewa, cleanTglSelesai, kodeKontrakanStr, 'Aktif', null]
     );
 
-    // SINKRONISASI KE TBL_KONTRAKAN:
-    if (cleanKodeUnit) {
+    // Simpan relasi unit ke tbl_penyewa_unit
+    for (const k of unitList) {
+      await db.runAsync(`
+        INSERT INTO tbl_penyewa_unit (id_penyewa, kode_kontrakan, tgl_mulai_sewa, tgl_selesai_sewa, status_sewa)
+        VALUES (?, ?, ?, ?, 'Aktif')
+        ON CONFLICT (id_penyewa, kode_kontrakan) DO UPDATE
+        SET status_sewa = 'Aktif', tgl_mulai_sewa = EXCLUDED.tgl_mulai_sewa, tgl_selesai_sewa = EXCLUDED.tgl_selesai_sewa
+      `, [id_penyewa, k, tgl_mulai_sewa, cleanTglSelesai]);
+
       await db.runAsync(`
         UPDATE tbl_kontrakan 
         SET status_unit = CASE WHEN status_unit = 'Dalam Perbaikan' THEN 'Dalam Perbaikan' ELSE 'Terisi' END,
             tgl_kosong_sejak = NULL
         WHERE kode_kontrakan = ?
-      `, [cleanKodeUnit]);
+      `, [k]);
     }
 
     res.status(201).json({ message: 'Penyewa berhasil ditambahkan', id_penyewa });
@@ -110,7 +170,7 @@ const createPenyewa = async (req, res) => {
 const updatePenyewa = async (req, res) => {
   try {
     const { id } = req.params;
-    const { nama_penyewa, no_hp, asal_ktp, tgl_mulai_sewa, tgl_selesai_sewa, kode_kontrakan } = req.body;
+    const { nama_penyewa, no_hp, asal_ktp, tgl_mulai_sewa, tgl_selesai_sewa, kode_kontrakan, kode_kontrakan_list } = req.body;
 
     const oldPenyewa = await db.getAsync('SELECT * FROM tbl_penyewa WHERE id_penyewa = ?', [id]);
     if (!oldPenyewa) {
@@ -119,7 +179,9 @@ const updatePenyewa = async (req, res) => {
 
     const cleanTglSelesai = tgl_selesai_sewa && String(tgl_selesai_sewa).trim() !== '' ? tgl_selesai_sewa : null;
     const cleanAsalKtp = asal_ktp && String(asal_ktp).trim() !== '' ? asal_ktp.trim() : null;
-    let cleanKodeUnit = kode_kontrakan && String(kode_kontrakan).trim() !== '' ? kode_kontrakan : null;
+    const newUnitList = parseUnitList(kode_kontrakan, kode_kontrakan_list);
+    const kodeKontrakanStr = newUnitList.join(', ') || null;
+
     let statusSewa = 'Aktif';
     let cleanTglKeluar = null;
 
@@ -129,20 +191,14 @@ const updatePenyewa = async (req, res) => {
       today.setHours(0, 0, 0, 0);
 
       if (tglSelesaiDate < today) {
-        cleanKodeUnit = null;
         statusSewa = 'Tidak Aktif';
         cleanTglKeluar = cleanTglSelesai;
       }
     }
 
-    if (!cleanKodeUnit) {
-      // Jika tidak menempati unit dan sebelumnya tidak aktif atau dikeluarkan
+    if (newUnitList.length === 0) {
       statusSewa = 'Tidak Aktif';
       cleanTglKeluar = oldPenyewa.tgl_keluar_aktual || new Date().toISOString().split('T')[0];
-    } else {
-      // Jika diberikan unit yang valid dan tanggal sewa aktif
-      statusSewa = 'Aktif';
-      cleanTglKeluar = null;
     }
 
     await db.runAsync(
@@ -153,40 +209,47 @@ const updatePenyewa = async (req, res) => {
         cleanAsalKtp,
         tgl_mulai_sewa,
         cleanTglSelesai,
-        cleanKodeUnit,
+        kodeKontrakanStr,
         statusSewa,
         cleanTglKeluar,
         id
       ]
     );
 
-    // SINKRONISASI KE TBL_KONTRAKAN:
-    // 1. Jika unit lama berbeda dengan unit baru, atau unit lama dilepas
-    const oldKode = oldPenyewa.kode_kontrakan;
-    if (oldKode && oldKode !== cleanKodeUnit) {
-      const otherTenant = await db.getAsync(`
-        SELECT id_penyewa FROM tbl_penyewa 
-        WHERE kode_kontrakan = ? AND id_penyewa != ? AND status_sewa = 'Aktif'
-        LIMIT 1
-      `, [oldKode, id]);
+    // Ambil daftar unit lama
+    const oldRows = await db.allAsync(`SELECT kode_kontrakan FROM tbl_penyewa_unit WHERE id_penyewa = ? AND status_sewa = 'Aktif'`, [id]);
+    const oldUnitList = oldRows.map(r => r.kode_kontrakan);
 
-      if (!otherTenant) {
+    // Unit yang dilepas
+    const removedUnits = oldUnitList.filter(u => !newUnitList.includes(u));
+    for (const rk of removedUnits) {
+      await db.runAsync(`UPDATE tbl_penyewa_unit SET status_sewa = 'Tidak Aktif' WHERE id_penyewa = ? AND kode_kontrakan = ?`, [id, rk]);
+      
+      const other = await db.getAsync(`SELECT 1 FROM tbl_penyewa_unit WHERE kode_kontrakan = ? AND id_penyewa != ? AND status_sewa = 'Aktif'`, [rk, id]);
+      if (!other) {
         await db.runAsync(`
           UPDATE tbl_kontrakan 
           SET status_unit = 'Kosong', tgl_kosong_sejak = CURRENT_DATE 
           WHERE kode_kontrakan = ? AND status_unit != 'Dalam Perbaikan'
-        `, [oldKode]);
+        `, [rk]);
       }
     }
 
-    // 2. Unit baru yang ditempati
-    if (cleanKodeUnit) {
+    // Unit yang ditambahkan / tetap
+    for (const nk of newUnitList) {
+      await db.runAsync(`
+        INSERT INTO tbl_penyewa_unit (id_penyewa, kode_kontrakan, tgl_mulai_sewa, tgl_selesai_sewa, status_sewa)
+        VALUES (?, ?, ?, ?, 'Aktif')
+        ON CONFLICT (id_penyewa, kode_kontrakan) DO UPDATE
+        SET status_sewa = 'Aktif', tgl_mulai_sewa = EXCLUDED.tgl_mulai_sewa, tgl_selesai_sewa = EXCLUDED.tgl_selesai_sewa
+      `, [id, nk, tgl_mulai_sewa, cleanTglSelesai]);
+
       await db.runAsync(`
         UPDATE tbl_kontrakan 
         SET status_unit = CASE WHEN status_unit = 'Dalam Perbaikan' THEN 'Dalam Perbaikan' ELSE 'Terisi' END,
             tgl_kosong_sejak = NULL
         WHERE kode_kontrakan = ?
-      `, [cleanKodeUnit]);
+      `, [nk]);
     }
 
     res.json({ message: 'Data penyewa berhasil diperbarui dan disinkronkan' });
@@ -198,24 +261,24 @@ const updatePenyewa = async (req, res) => {
 const deletePenyewa = async (req, res) => {
   try {
     const { id } = req.params;
-    const oldPenyewa = await db.getAsync('SELECT kode_kontrakan FROM tbl_penyewa WHERE id_penyewa = ?', [id]);
-
+    const oldRows = await db.allAsync('SELECT kode_kontrakan FROM tbl_penyewa_unit WHERE id_penyewa = ?', [id]);
+    
     await db.runAsync('DELETE FROM tbl_penyewa WHERE id_penyewa = ?', [id]);
+    await db.runAsync('DELETE FROM tbl_penyewa_unit WHERE id_penyewa = ?', [id]);
 
-    // Jika penyewa menempati unit dan tidak ada penyewa lain, kosongkan unit tersebut
-    if (oldPenyewa?.kode_kontrakan) {
+    for (const r of oldRows) {
       const otherTenant = await db.getAsync(`
-        SELECT id_penyewa FROM tbl_penyewa 
+        SELECT id_penyewa FROM tbl_penyewa_unit 
         WHERE kode_kontrakan = ? AND status_sewa = 'Aktif'
         LIMIT 1
-      `, [oldPenyewa.kode_kontrakan]);
+      `, [r.kode_kontrakan]);
 
       if (!otherTenant) {
         await db.runAsync(`
           UPDATE tbl_kontrakan 
           SET status_unit = 'Kosong', tgl_kosong_sejak = CURRENT_DATE 
           WHERE kode_kontrakan = ? AND status_unit != 'Dalam Perbaikan'
-        `, [oldPenyewa.kode_kontrakan]);
+        `, [r.kode_kontrakan]);
       }
     }
 
